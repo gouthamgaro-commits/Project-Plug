@@ -3,20 +3,21 @@ import Link from "next/link";
 import OrderList from "@/components/admin/OrderList";
 import PaymentButtons from "@/components/admin/PaymentButtons";
 import { requireAdmin } from "@/lib/admin";
-import { countProjects, getSettings, listOrders, orderCounts, pendingPayments, stats } from "@/lib/data";
+import { countProjects, countReady, getSettings, listOrders, orderCounts, pendingPayments, stats } from "@/lib/data";
 import { dbMode } from "@/lib/db";
 import { dateTimeIN, inr } from "@/lib/format";
 import { setupMissing } from "@/lib/settings";
 
 export default async function Dashboard() {
   await requireAdmin();
-  const [s, counts, st, payments, recent, projects] = await Promise.all([
+  const [s, counts, st, payments, recent, projects, ready] = await Promise.all([
     getSettings(),
     orderCounts(),
     stats(),
     pendingPayments(),
     listOrders({ status: "open", limit: 8 }),
     countProjects(),
+    countReady(),
   ]);
   const missing = setupMissing(s);
   const tiles = [
@@ -30,6 +31,7 @@ export default async function Dashboard() {
     { label: "Ready for demo", value: counts.ready ?? 0, href: "/admin/orders?status=ready" },
     { label: "Received this month", value: inr(st.revenueMonth), href: "/admin/orders?status=all" },
     { label: "Orders this month", value: st.ordersMonth, href: "/admin/orders?status=all" },
+    { label: "Ready-made projects", value: ready, href: "/admin/projects?show=ready" },
   ];
 
   return (

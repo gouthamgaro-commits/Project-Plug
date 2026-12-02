@@ -210,6 +210,52 @@ export async function saveProject(p: ProjectInput, id?: number): Promise<number>
   return rows[0].id;
 }
 
+// ── Ready-made projects (admin only) ───────────────────────────────────────────────────
+// Kept out of Project on purpose: the store's pages load projects, and these must never reach them.
+
+export type Readiness = {
+  /** When the project was marked as built and tested; null if it isn't ready yet. */
+  readyAt: Date | null;
+  /** What the finished files contain (tests, documents...). */
+  note: string;
+  /** Where the owner gets the finished files. */
+  filesUrl: string;
+};
+
+export const NOT_READY: Readiness = { readyAt: null, note: "", filesUrl: "" };
+
+type ReadinessRow = { id: number; ready_at: Date | null; ready_note: string; files_url: string };
+
+const toReadiness = (r: ReadinessRow): Readiness => ({ readyAt: r.ready_at, note: r.ready_note ?? "", filesUrl: r.files_url ?? "" });
+
+/** Readiness of every project that has any, by project id. */
+export async function listReadiness(): Promise<Map<number, Readiness>> {
+  const rows = await sql<ReadinessRow>(
+    "select id, ready_at, ready_note, files_url from store.projects where ready_at is not null or ready_note <> '' or files_url <> ''",
+  );
+  return new Map(rows.map((r) => [r.id, toReadiness(r)]));
+}
+
+export async function getReadiness(id: number): Promise<Readiness> {
+  const rows = await sql<ReadinessRow>("select id, ready_at, ready_note, files_url from store.projects where id = $1", [id]);
+  return rows[0] ? toReadiness(rows[0]) : NOT_READY;
+}
+
+export async function countReady(): Promise<number> {
+  const rows = await sql<{ n: number }>("select count(*)::int as n from store.projects where ready_at is not null");
+  return Number(rows[0]?.n ?? 0);
+}
+
+/** Marks a project ready (keeping the first date it became ready) or not, with its note and files link. */
+export async function saveReadiness(id: number, ready: boolean, note: string, filesUrl: string) {
+  await sql(
+    `update store.projects set ready_at = case when $2 then coalesce(ready_at, now()) else null end,
+       ready_note = $3, files_url = $4
+     where id = $1`,
+    [id, ready, note, filesUrl],
+  );
+}
+
 export async function slugTaken(slug: string, exceptId?: number) {
   const rows = await sql("select 1 from store.projects where slug = $1 and id <> $2", [slug, exceptId ?? 0]);
   return rows.length > 0;

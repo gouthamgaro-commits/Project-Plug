@@ -1,21 +1,26 @@
-import { CircleCheck, Eye, EyeOff, Plus, Search, Star } from "lucide-react";
+import { CircleCheck, Download, Eye, EyeOff, Plus, Search, Star } from "lucide-react";
 import Link from "next/link";
 import { toggleProjectAction } from "@/app/admin/actions";
 import { CategoryIcon } from "@/components/Icons";
 import { Meter } from "@/components/Ui";
 import { requireAdmin } from "@/lib/admin";
 import { branchName } from "@/lib/catalog";
-import { listProjects } from "@/lib/data";
+import { listProjects, listReadiness } from "@/lib/data";
 import { inr } from "@/lib/format";
 
 export default async function AdminProjects({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   await requireAdmin();
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.slice(0, 80) : "";
-  const show = sp.show === "live" || sp.show === "hidden" ? sp.show : "all";
+  const show = sp.show === "live" || sp.show === "hidden" || sp.show === "ready" ? sp.show : "all";
   const saved = typeof sp.saved === "string" ? sp.saved : "";
-  const all = await listProjects({ q, includeHidden: true, sort: "new", limit: 500 });
-  const projects = all.filter((p) => (show === "live" ? p.active : show === "hidden" ? !p.active : true));
+  const [all, readiness] = await Promise.all([listProjects({ q, includeHidden: true, sort: "new", limit: 500 }), listReadiness()]);
+  const isReady = (id: number) => !!readiness.get(id)?.readyAt;
+  const projects = all
+    .filter((p) => (show === "live" ? p.active : show === "hidden" ? !p.active : show === "ready" ? isReady(p.id) : true))
+    // Ready-made projects first, newest ready first.
+    .sort((a, b) => (readiness.get(b.id)?.readyAt?.getTime() ?? 0) - (readiness.get(a.id)?.readyAt?.getTime() ?? 0));
+  const readyCount = all.filter((p) => isReady(p.id)).length;
 
   return (
     <>
@@ -23,7 +28,7 @@ export default async function AdminProjects({ searchParams }: { searchParams: Pr
         <div className="stack-xs">
           <h1 style={{ fontSize: 28 }}>Projects</h1>
           <p className="muted small">
-            {all.filter((p) => p.active).length} in the store · {all.filter((p) => !p.active).length} hidden
+            {all.filter((p) => p.active).length} in the store · {all.filter((p) => !p.active).length} hidden · {readyCount} ready to deliver
           </p>
         </div>
         <Link href="/admin/projects/new" className="btn btn-primary">
@@ -44,9 +49,9 @@ export default async function AdminProjects({ searchParams }: { searchParams: Pr
           </div>
         </form>
         <nav className="tabs" style={{ margin: 0, padding: 0 }}>
-          {(["all", "live", "hidden"] as const).map((v) => (
+          {(["all", "live", "hidden", "ready"] as const).map((v) => (
             <Link key={v} className="tab" href={`/admin/projects?show=${v}${q ? `&q=${encodeURIComponent(q)}` : ""}`} aria-current={show === v ? "true" : undefined}>
-              {v === "all" ? "All" : v === "live" ? "In store" : "Hidden"}
+              {v === "all" ? "All" : v === "live" ? "In store" : v === "hidden" ? "Hidden" : `Ready (${readyCount})`}
             </Link>
           ))}
         </nav>
@@ -84,6 +89,18 @@ export default async function AdminProjects({ searchParams }: { searchParams: Pr
                         )}
                         {p.deliveryDays} days
                       </span>
+                      {isReady(p.id) && (
+                        <span className="row" style={{ gap: 8 }}>
+                          <span className="badge tone-green" title={readiness.get(p.id)?.note || "Built and tested"}>
+                            Ready to deliver
+                          </span>
+                          {readiness.get(p.id)?.filesUrl && (
+                            <a className="tiny" href={readiness.get(p.id)!.filesUrl} target="_blank" rel="noopener noreferrer">
+                              <Download size={11} aria-hidden /> files
+                            </a>
+                          )}
+                        </span>
+                      )}
                     </span>
                   </div>
                 </td>
@@ -108,7 +125,7 @@ export default async function AdminProjects({ searchParams }: { searchParams: Pr
             {!projects.length && (
               <tr>
                 <td colSpan={6} className="center muted">
-                  No projects found.
+                  {show === "ready" ? "No project is marked as ready yet. Tick “Built and tested” on a project when its files are finished." : "No projects found."}
                 </td>
               </tr>
             )}

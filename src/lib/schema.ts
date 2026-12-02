@@ -5,7 +5,7 @@
  *
  * Raise SCHEMA_VERSION whenever SCHEMA_SQL changes; every statement must be safe to re-run.
  */
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 
 export const SCHEMA_SQL = /* sql */ `
 -- Checked first so the app can run as a login that may not create schemas (one that only owns \`store\`).
@@ -172,6 +172,13 @@ create table if not exists store.squad_members (
   unique (order_id, seat)
 );
 alter table store.payments add column if not exists seat smallint;    -- which teammate paid (squads only)
+
+-- v5: ready-made projects. The owner marks a project as built and tested (already in their
+-- library of finished projects), notes what the files contain and where to get them, so an order
+-- for it can be delivered at once. Only the admin pages read these columns.
+alter table store.projects add column if not exists ready_at timestamptz;
+alter table store.projects add column if not exists ready_note text not null default '';
+alter table store.projects add column if not exists files_url text not null default '';
 
 -- On Supabase: keep these tables out of its public REST API. Only this app's server reads them.
 do $$

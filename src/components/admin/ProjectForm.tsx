@@ -4,6 +4,7 @@ import { saveProjectAction } from "@/app/admin/actions";
 import { BRANCHES, CATEGORIES, DIFFICULTIES, INCLUDES, LEVELS } from "@/lib/catalog";
 import { inr } from "@/lib/format";
 import { basePrice } from "@/lib/pricing";
+import type { Readiness } from "@/lib/data";
 import type { Settings } from "@/lib/settings";
 import type { Project } from "@/lib/types";
 import { slugify } from "@/lib/validate";
@@ -11,7 +12,7 @@ import { Meter } from "../Ui";
 
 const DEFAULT_INCLUDES = ["code", "report", "ppt", "abstract", "video", "setup", "viva"];
 
-export default function ProjectForm({ project, settings }: { project?: Project; settings: Settings }) {
+export default function ProjectForm({ project, settings, readiness }: { project?: Project; settings: Settings; readiness?: Readiness }) {
   const [state, dispatch, pending] = useActionState(saveProjectAction, null);
   const [title, setTitle] = useState(project?.title ?? "");
   const [slug, setSlug] = useState(project?.slug ?? "");
@@ -187,6 +188,29 @@ export default function ProjectForm({ project, settings }: { project?: Project; 
             <input type="checkbox" name="featured" value="1" defaultChecked={project?.featured} /> Feature on the home page
           </label>
         </div>
+      </section>
+
+      <section className="card card-pad stack" aria-labelledby="ready-title">
+        <h2 className="card-title" id="ready-title">
+          Ready-made files <em className="muted small">(only you see this)</em>
+        </h2>
+        <label className="check-plain">
+          <input type="checkbox" name="ready" value="1" defaultChecked={!!readiness?.readyAt} /> Built and tested: ready to deliver
+        </label>
+        {readiness?.readyAt && <span className="hint">Ready since {readiness.readyAt.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}.</span>}
+        <label className="field">
+          <span>
+            Link to the finished files <em>(optional)</em>
+          </span>
+          <input className="input" name="filesUrl" type="url" maxLength={500} defaultValue={readiness?.filesUrl} placeholder="Where you keep the zip: your library, Google Drive…" />
+          <span className="hint">Shown on this project's orders, so you can find the files in one click when you deliver.</span>
+        </label>
+        <label className="field">
+          <span>
+            What the files contain <em>(optional)</em>
+          </span>
+          <textarea className="textarea" name="readyNote" rows={3} maxLength={1500} defaultValue={readiness?.note} placeholder="Tests, report, slides, viva questions, demo video…" />
+        </label>
       </section>
 
       {state?.error && (

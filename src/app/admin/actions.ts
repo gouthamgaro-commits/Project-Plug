@@ -22,6 +22,7 @@ import {
   recentLoginFailures,
   recordLoginFailure,
   saveProject,
+  saveReadiness,
   saveSettings,
   setOrderStatus,
   setProjectActive,
@@ -181,7 +182,10 @@ export async function saveProjectAction(_prev: FormState, fd: FormData): Promise
   const liveText = text(fd, "liveUrl", 500);
   const liveUrl = safeUrl(liveText);
   if (liveText && !liveUrl) return { error: "The live demo link must be a web address (https://…)." };
-  await saveProject(
+  const filesText = text(fd, "filesUrl", 500);
+  const filesUrl = safeUrl(filesText);
+  if (filesText && !filesUrl) return { error: "The link to the finished files must be a web address (https://…)." };
+  const savedId = await saveProject(
     {
       slug,
       title,
@@ -204,6 +208,7 @@ export async function saveProjectAction(_prev: FormState, fd: FormData): Promise
     },
     id,
   );
+  await saveReadiness(savedId, !!text(fd, "ready"), longText(fd, "readyNote", 1500), filesUrl);
   refresh();
   revalidatePath("/", "layout");
   redirect(`/admin/projects?saved=${encodeURIComponent(title)}`);

@@ -5,13 +5,14 @@ import { deleteProjectAction } from "@/app/admin/actions";
 import ConfirmButton from "@/components/admin/ConfirmButton";
 import ProjectForm from "@/components/admin/ProjectForm";
 import { requireAdmin } from "@/lib/admin";
-import { getProject, getSettings } from "@/lib/data";
+import { getProject, getReadiness, getSettings } from "@/lib/data";
 
 export default async function EditProject({ params }: { params: Promise<{ id: string }> }) {
   await requireAdmin();
   const id = Number((await params).id);
   const [p, s] = await Promise.all([Number.isInteger(id) && id > 0 ? getProject(id) : null, getSettings()]);
   if (!p) notFound();
+  const readiness = await getReadiness(p.id);
   return (
     <>
       <div className="stack-sm">
@@ -27,7 +28,7 @@ export default async function EditProject({ params }: { params: Promise<{ id: st
           )}
         </div>
       </div>
-      <ProjectForm project={p} settings={s} />
+      <ProjectForm project={p} settings={s} readiness={readiness} />
       <form action={deleteProjectAction} className="card card-pad row between">
         <input type="hidden" name="id" value={p.id} />
         <span className="small muted">Past orders keep their details if you delete this project. To stop selling it for now, untick “Show in the store” instead.</span>

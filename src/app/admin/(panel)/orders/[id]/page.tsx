@@ -1,4 +1,4 @@
-import { ArrowLeft, Check, ExternalLink, Gift, MessagesSquare, Phone, Star, Trash2, Users, X } from "lucide-react";
+import { ArrowLeft, Check, Download, ExternalLink, Gift, MessagesSquare, Phone, Star, Trash2, Users, X } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -24,12 +24,14 @@ import { requireAdmin } from "@/lib/admin";
 import { STATUS_ORDER, STATUSES, branchName, categoryName } from "@/lib/catalog";
 import {
   getOrder,
+  getReadiness,
   getReviewForOrder,
   getSettings,
   getSquad,
   listMessages,
   listPayments,
   markOwnerRead,
+  NOT_READY,
   orderBrief,
   referralSummary,
 } from "@/lib/data";
@@ -54,6 +56,7 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
     getReviewForOrder(o.id),
     o.referredBy ? orderBrief(o.referredBy) : Promise.resolve(null),
   ]);
+  const readiness = o.projectId ? await getReadiness(o.projectId) : NOT_READY;
   const squadOn = squad.length >= 2;
   const seatName = (n: number | null) => (squadOn && n ? squad.find((x) => x.seat === n)?.name : undefined);
   if (o.unread) await markOwnerRead(o.id);
@@ -566,6 +569,21 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
                 </span>
                 <textarea className="textarea" name="note" defaultValue={o.noteForStudent} rows={3} placeholder="E.g. Demo video: https://… · We'll call you at 6 pm" />
               </label>
+              {readiness.readyAt && (
+                <div className="notice ok" role="note">
+                  <Check size={18} aria-hidden />
+                  <span className="stack-xs">
+                    <strong>This project is ready-made: the files are already built and tested.</strong>
+                    {readiness.note && <span className="small">{readiness.note}</span>}
+                    {readiness.filesUrl && (
+                      <a className="small" href={readiness.filesUrl} target="_blank" rel="noopener noreferrer">
+                        <Download size={13} aria-hidden /> Get the finished files
+                      </a>
+                    )}
+                    <span className="small muted">Upload them where the student can download them (Google Drive, “anyone with the link”) and paste that link below.</span>
+                  </span>
+                </div>
+              )}
               <label className="field">
                 <span>Download link for the files</span>
                 <input className="input" name="delivery" type="url" defaultValue={o.deliveryLink} placeholder="Google Drive / Dropbox link" />
