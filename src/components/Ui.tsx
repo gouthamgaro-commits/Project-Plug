@@ -46,6 +46,7 @@ export function ProjectCard({
             <Meter level={p.difficulty} />
           </span>
           {p.demoUrl && <span className="glass-chip demo-chip">▶ demo</span>}
+          {p.readyMade && <span className="glass-chip ready-chip">🔒 ready-made</span>}
         </span>
       </CoverArt>
       <div className="pcard-body">

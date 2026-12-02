@@ -19,6 +19,12 @@ export type SeedProject = {
   includes: IncludeId[];
   days: number;
   featured?: boolean;
+  /** Already built and tested in the library, so an order unlocks instantly (shows the lock badge). */
+  ready?: boolean;
+  /** Demo video: a link (YouTube, Drive, Loom…) or a file in /public, e.g. "/demos/slug.mp4". */
+  demoUrl?: string;
+  /** A deployed copy students can try. */
+  liveUrl?: string;
 };
 
 const SOFTWARE: IncludeId[] = ["code", "report", "ppt", "abstract", "video", "setup", "viva"];
@@ -164,6 +170,8 @@ export const SEED_PROJECTS: SeedProject[] = [
     tech: ["PHP", "MySQL", "Bootstrap"],
     includes: SOFTWARE,
     days: 4,
+    ready: true,
+    demoUrl: "/demos/hostel-management-system.mp4",
   },
   {
     slug: "ecommerce-product-recommendations",
@@ -274,6 +282,9 @@ export const SEED_PROJECTS: SeedProject[] = [
     tech: ["Java", "Spring Boot", "MySQL", "Thymeleaf"],
     includes: SOFTWARE,
     days: 4,
+    ready: true,
+    demoUrl: "/demos/library-management-system.mp4",
+    featured: true,
   },
   {
     slug: "crop-disease-detection-cnn",

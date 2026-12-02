@@ -775,6 +775,15 @@ a.stat:hover { border-color: var(--brand); }
 .video-facade:hover .play-btn, .video-facade:focus-visible .play-btn { scale: 1.08; }
 .play-btn svg { margin-left: 4px; }
 .demo-chip { background: var(--lime, #c6f432); }
+.ready-chip { background: var(--yellow, #ffd23f); }
+
+/* ── ready-made (locked) projects ─────────────────────────────────────────────── */
+.sticker.gold { background: var(--yellow, #ffd23f); rotate: 2deg; }
+.ready-banner { display: flex; align-items: center; gap: 14px; background: linear-gradient(100deg, color-mix(in srgb, var(--yellow, #ffd23f) 55%, var(--surface, #fff)), var(--surface, #fff)); }
+.ready-banner-icon { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: var(--bw, 2px) solid var(--ink); background: var(--yellow, #ffd23f); color: var(--ink); box-shadow: var(--sh-sm, none); }
+.locked-list li svg { color: var(--muted); }
+.vault-foot { display: flex; align-items: flex-start; gap: 9px; margin-top: 4px; padding: 11px 13px; border-radius: 14px; border: var(--bw, 2px) dashed var(--ink); background: var(--surface-2, #f5f3ef); color: var(--ink); }
+.vault-foot svg { flex: none; margin-top: 2px; color: var(--ink); }
 
 /* ── stars & reviews ───────────────────────────────────────────────────────────── */
 .stars { color: #f5a400; letter-spacing: 1px; line-height: 1; white-space: nowrap; -webkit-text-stroke: 0.6px #0d0d12; }

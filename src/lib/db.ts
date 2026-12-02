@@ -106,12 +106,13 @@ async function migrate(conn: Conn) {
       for (const p of SEED_PROJECTS) {
         await query(
           `insert into store.projects (slug, title, summary, description, features, branches, category, level,
-             difficulty, price, tech, includes, delivery_days, featured)
-           values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+             difficulty, price, tech, includes, delivery_days, featured, demo_url, live_url, ready_at)
+           values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)
            on conflict (slug) do nothing`,
           [
             p.slug, p.title, p.summary, p.description, p.features, p.branches, p.category, p.level,
             p.difficulty, p.price, p.tech, p.includes, p.days, !!p.featured,
+            p.demoUrl ?? "", p.liveUrl ?? "", p.ready ? new Date() : null,
           ],
         );
       }

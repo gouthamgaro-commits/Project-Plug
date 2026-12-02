@@ -1,4 +1,4 @@
-import { ArrowRight, Check, ChevronRight, Clock, ExternalLink, GraduationCap, HandCoins, Layers, MonitorPlay } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, Clock, ExternalLink, GraduationCap, HandCoins, Layers, Lock, MonitorPlay, Sparkles, Zap } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -101,8 +101,15 @@ export default async function ProjectPage({ params }: { params: Params }) {
               </span>
             </CoverArt>
             <div className="dh-body">
-              <span className="sticker lime" style={{ fontSize: 12.5 }}>
-                {levelName(p.level)}
+              <span className="row" style={{ gap: 8, flexWrap: "wrap" }}>
+                <span className="sticker lime" style={{ fontSize: 12.5 }}>
+                  {levelName(p.level)}
+                </span>
+                {p.readyMade && (
+                  <span className="sticker gold" style={{ fontSize: 12.5 }} title="Already built and tested — delivered the moment your payment clears">
+                    <Zap size={13} aria-hidden /> ready-made · instant unlock
+                  </span>
+                )}
               </span>
               <h1 style={{ fontSize: "clamp(26px, 4.6vw, 40px)" }}>{p.title}</h1>
               <p className="lead">{p.summary}</p>
@@ -135,6 +142,18 @@ export default async function ProjectPage({ params }: { params: Params }) {
                 </div>
               )}
               <p className="small muted">Your copy is built fresh for you, with your names and any changes you ask for.</p>
+            </section>
+          )}
+
+          {p.readyMade && (
+            <section className="card card-pad ready-banner" aria-label="Ready-made project">
+              <span className="ready-banner-icon" aria-hidden>
+                <Sparkles size={22} />
+              </span>
+              <span className="stack-xs">
+                <b>This one&apos;s ready to go 🔥</b>
+                <span className="small">Built, tested and sitting in our vault — code, report, slides, demo video and viva Q&amp;A. The whole package unlocks the moment your payment lands, so there&apos;s no wait.</span>
+              </span>
             </section>
           )}
 
@@ -172,16 +191,33 @@ export default async function ProjectPage({ params }: { params: Params }) {
             </section>
           )}
 
-          <section className="card card-pad stack">
-            <h2 className="card-title">what&apos;s in the box 📦</h2>
-            <ul className="checklist cols">
+          <section className={`card card-pad stack${p.readyMade ? " locked-vault" : ""}`}>
+            <h2 className="card-title">
+              {p.readyMade ? (
+                <>
+                  <Lock size={19} aria-hidden /> the code — locked until you order
+                </>
+              ) : (
+                "what's in the box 📦"
+              )}
+            </h2>
+            <ul className={`checklist cols${p.readyMade ? " locked-list" : ""}`}>
               {p.includes.map((i) => (
                 <li key={i}>
-                  <Check size={18} aria-hidden /> {INCLUDES[i as IncludeId] ?? i}
+                  {p.readyMade ? <Lock size={16} aria-hidden /> : <Check size={18} aria-hidden />} {INCLUDES[i as IncludeId] ?? i}
                 </li>
               ))}
             </ul>
-            <p className="small muted">Want a feature added or a different stack? Drop it in the notes when you order and we&apos;ll sort the price.</p>
+            {p.readyMade ? (
+              <div className="vault-foot">
+                <Lock size={15} aria-hidden />
+                <span className="small">
+                  <b>Locked.</b> Everything above is already built and tested — it unlocks the moment your payment is confirmed, then it&apos;s yours to download.
+                </span>
+              </div>
+            ) : (
+              <p className="small muted">Want a feature added or a different stack? Drop it in the notes when you order and we&apos;ll sort the price.</p>
+            )}
           </section>
         </div>
 

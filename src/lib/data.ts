@@ -11,7 +11,7 @@ type ProjectRow = {
   id: number; slug: string; title: string; summary: string; description: string; features: string[];
   branches: string[]; category: string; level: LevelId; difficulty: number; price: number;
   tech: string[]; includes: string[]; delivery_days: number; image_url: string; demo_url: string | null;
-  live_url: string | null; featured: boolean;
+  live_url: string | null; featured: boolean; ready_at: Date | null;
   active: boolean; orders_count: number; created_at: Date; updated_at: Date;
 };
 
@@ -22,7 +22,7 @@ function toProject(r: ProjectRow): Project {
     difficulty: Math.min(4, Math.max(1, Number(r.difficulty))) as Project["difficulty"],
     price: Number(r.price), tech: r.tech ?? [], includes: r.includes ?? [],
     deliveryDays: Number(r.delivery_days), imageUrl: r.image_url ?? "", demoUrl: r.demo_url ?? "",
-    liveUrl: r.live_url ?? "", featured: r.featured,
+    liveUrl: r.live_url ?? "", featured: r.featured, readyMade: r.ready_at != null,
     active: r.active, ordersCount: Number(r.orders_count), createdAt: r.created_at, updatedAt: r.updated_at,
   };
 }
@@ -183,7 +183,8 @@ export async function countProjects() {
   return Number(rows[0]?.n ?? 0);
 }
 
-export type ProjectInput = Omit<Project, "id" | "ordersCount" | "createdAt" | "updatedAt">;
+// readyMade is managed through the readiness helpers (saveReadiness), not the project form.
+export type ProjectInput = Omit<Project, "id" | "ordersCount" | "createdAt" | "updatedAt" | "readyMade">;
 
 export async function saveProject(p: ProjectInput, id?: number): Promise<number> {
   const values = [

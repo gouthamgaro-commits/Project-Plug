@@ -11,6 +11,10 @@ export type Video =
 
 export function parseVideo(url: string): Video | null {
   if (!url) return null;
+  // A demo hosted on the site itself, e.g. "/demos/library.mp4" in /public.
+  if (url.startsWith("/") && !url.startsWith("//") && /\.(mp4|webm|mov|m4v)$/i.test(url)) {
+    return { kind: "file", src: url };
+  }
   let u: URL;
   try {
     u = new URL(url);

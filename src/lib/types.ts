@@ -21,6 +21,9 @@ export type Project = {
   /** A deployed copy students can try. */
   liveUrl: string;
   featured: boolean;
+  /** The files are already built and tested, so an order unlocks instantly. Store-safe: this is
+   * only the fact that it's ready — never the private files link or the owner's internal note. */
+  readyMade: boolean;
   active: boolean;
   ordersCount: number;
   createdAt: Date;
