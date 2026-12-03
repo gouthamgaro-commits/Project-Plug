@@ -287,6 +287,30 @@ export const SEED_PROJECTS: SeedProject[] = [
     featured: true,
   },
   {
+    slug: "sentiment-analysis-nlp",
+    title: "Sentiment Analysis Web App (NLP)",
+    summary: "Paste any review and it tells you positive, negative or neutral — with confidence.",
+    description:
+      "A text-classification service trained on labelled reviews. The text is cleaned, turned into TF-IDF features and scored by a linear model, then served behind a FastAPI endpoint with a clean web page where you type or paste text and see the sentiment, the confidence and the words that swayed it.",
+    features: [
+      "TF-IDF + linear classifier trained on labelled reviews",
+      "FastAPI /predict endpoint with JSON responses",
+      "Web page to type or paste text and see the result",
+      "Confidence score and the words that influenced it",
+      "Batch mode: score a whole CSV at once",
+    ],
+    branches: ["cse", "aiml", "it"],
+    category: "ai",
+    level: "major",
+    difficulty: 3,
+    price: 14000,
+    tech: ["Python", "scikit-learn", "FastAPI"],
+    includes: SOFTWARE,
+    days: 3,
+    ready: true,
+    demoUrl: "/demos/sentiment-analysis-nlp.mp4",
+  },
+  {
     slug: "crop-disease-detection-cnn",
     title: "Crop Disease Detection from Leaf Images (CNN)",
     summary: "Farmers photograph a leaf and get the disease name and treatment advice.",
@@ -1048,6 +1072,8 @@ export const SEED_PROJECTS: SeedProject[] = [
   },
   {
     slug: "realtime-collaborative-whiteboard",
+    ready: true,
+    demoUrl: "/demos/realtime-collaborative-whiteboard.mp4",
     title: "Real-time Collaborative Whiteboard",
     summary: "Draw, type and drop sticky notes together on one board, live.",
     description:
@@ -1113,6 +1139,8 @@ export const SEED_PROJECTS: SeedProject[] = [
   },
   {
     slug: "chrome-extension-productivity",
+    ready: true,
+    demoUrl: "/demos/chrome-extension-productivity.mp4",
     title: "Focus Mode Chrome Extension",
     summary: "Blocks distracting sites, runs a Pomodoro timer and shows weekly focus stats.",
     description:
@@ -1195,6 +1223,8 @@ export const SEED_PROJECTS: SeedProject[] = [
   },
   {
     slug: "chess-engine-minimax-web",
+    ready: true,
+    demoUrl: "/demos/chess-engine-minimax-web.mp4",
     title: "Chess Engine with Minimax & Web UI",
     summary: "A chess AI you can play in the browser, with adjustable difficulty.",
     description:
@@ -1243,6 +1273,8 @@ export const SEED_PROJECTS: SeedProject[] = [
   },
   {
     slug: "mini-compiler-toy-language",
+    ready: true,
+    demoUrl: "/demos/mini-compiler-toy-language.mp4",
     title: "Compiler for a Mini Programming Language",
     summary: "Design a tiny language and build its lexer, parser, type checker and virtual machine.",
     description:
@@ -1259,6 +1291,8 @@ export const SEED_PROJECTS: SeedProject[] = [
   },
   {
     slug: "distributed-key-value-store-raft",
+    ready: true,
+    demoUrl: "/demos/distributed-key-value-store-raft.mp4",
     title: "Distributed Key-Value Store with Raft",
     summary: "A fault-tolerant database that keeps working when servers crash.",
     description:
@@ -1275,6 +1309,8 @@ export const SEED_PROJECTS: SeedProject[] = [
   },
   {
     slug: "dsa-visualizer-sorting-graphs",
+    ready: true,
+    demoUrl: "/demos/dsa-visualizer-sorting-graphs.mp4",
     title: "DSA Visualizer: Sorting, Graphs & Trees",
     summary: "Watch algorithms run step by step, with speed control and code highlighting.",
     description:
@@ -1323,6 +1359,8 @@ export const SEED_PROJECTS: SeedProject[] = [
   },
   {
     slug: "sales-analytics-dashboard-streamlit",
+    ready: true,
+    demoUrl: "/demos/sales-analytics-dashboard-streamlit.mp4",
     title: "Sales Analytics Dashboard",
     summary: "Upload sales data and get interactive charts, KPIs and a forecast.",
     description:
@@ -1388,6 +1426,8 @@ export const SEED_PROJECTS: SeedProject[] = [
   },
   {
     slug: "password-manager-zero-knowledge",
+    ready: true,
+    demoUrl: "/demos/password-manager-zero-knowledge.mp4",
     title: "Password Manager with Zero-Knowledge Encryption",
     summary: "A vault where even the server can't read your passwords.",
     description:
@@ -1404,6 +1444,8 @@ export const SEED_PROJECTS: SeedProject[] = [
   },
   {
     slug: "web-vulnerability-scanner",
+    ready: true,
+    demoUrl: "/demos/web-vulnerability-scanner.mp4",
     title: "Web Vulnerability Scanner (OWASP Top 10)",
     summary: "Scans a website you own for common security holes and writes a report.",
     description:
