@@ -1,0 +1,558 @@
+// Written by scripts/make-previews.mjs: the screenshot galleries of the ready-made projects.
+// New databases start with these (see db.ts); after that they're edited in Admin → Projects.
+import type { GalleryImage } from "./types";
+
+export const PREVIEWS: Record<string, GalleryImage[]> = {
+  "chess-engine-minimax-web": [
+    {
+      "src": "/previews/chess-engine-minimax-web/01.webp",
+      "thumb": "/previews/chess-engine-minimax-web/01-sm.webp",
+      "w": 1600,
+      "h": 1075,
+      "caption": "The engine thinking at Master level: its score, search depth and best line"
+    },
+    {
+      "src": "/previews/chess-engine-minimax-web/02.webp",
+      "thumb": "/previews/chess-engine-minimax-web/02-sm.webp",
+      "w": 1600,
+      "h": 1075,
+      "caption": "Ask for a hint and the engine draws its best move as an arrow"
+    },
+    {
+      "src": "/previews/chess-engine-minimax-web/03.webp",
+      "thumb": "/previews/chess-engine-minimax-web/03-sm.webp",
+      "w": 1600,
+      "h": 1075,
+      "caption": "Pick up a piece and its legal moves light up"
+    },
+    {
+      "src": "/previews/chess-engine-minimax-web/04.webp",
+      "thumb": "/previews/chess-engine-minimax-web/04-sm.webp",
+      "w": 1600,
+      "h": 1075,
+      "caption": "Checkmate, with the game ready to copy as PGN"
+    },
+    {
+      "src": "/previews/chess-engine-minimax-web/05.webp",
+      "thumb": "/previews/chess-engine-minimax-web/05-sm.webp",
+      "w": 983,
+      "h": 2000,
+      "fit": "contain",
+      "caption": "Plays just as well on a phone"
+    },
+    {
+      "src": "/previews/chess-engine-minimax-web/06.webp",
+      "thumb": "/previews/chess-engine-minimax-web/06-sm.webp",
+      "w": 1600,
+      "h": 1075,
+      "caption": "The engine's JSON API, documented by FastAPI"
+    }
+  ],
+  "chrome-extension-productivity": [
+    {
+      "src": "/previews/chrome-extension-productivity/01.webp",
+      "thumb": "/previews/chrome-extension-productivity/01-sm.webp",
+      "w": 680,
+      "h": 1096,
+      "fit": "contain",
+      "caption": "The popup during a focus session: timer, blocked sites and today's progress"
+    },
+    {
+      "src": "/previews/chrome-extension-productivity/02.webp",
+      "thumb": "/previews/chrome-extension-productivity/02-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "A distracting site blocked mid-session, with the time left"
+    },
+    {
+      "src": "/previews/chrome-extension-productivity/03.webp",
+      "thumb": "/previews/chrome-extension-productivity/03-sm.webp",
+      "w": 1600,
+      "h": 1181,
+      "caption": "Weekly stats: focus per day, the last 8 weeks and blocked visits"
+    },
+    {
+      "src": "/previews/chrome-extension-productivity/04.webp",
+      "thumb": "/previews/chrome-extension-productivity/04-sm.webp",
+      "w": 1600,
+      "h": 1366,
+      "caption": "Settings: block list, focus schedules, Pomodoro timer and daily goal"
+    },
+    {
+      "src": "/previews/chrome-extension-productivity/05.webp",
+      "thumb": "/previews/chrome-extension-productivity/05-sm.webp",
+      "w": 680,
+      "h": 1096,
+      "fit": "contain",
+      "caption": "The popup in dark mode"
+    }
+  ],
+  "distributed-key-value-store-raft": [
+    {
+      "src": "/previews/distributed-key-value-store-raft/01.webp",
+      "thumb": "/previews/distributed-key-value-store-raft/01-sm.webp",
+      "w": 1600,
+      "h": 1178,
+      "caption": "The lab dashboard: three Raft nodes, the leader in amber, a live workload"
+    },
+    {
+      "src": "/previews/distributed-key-value-store-raft/02.webp",
+      "thumb": "/previews/distributed-key-value-store-raft/02-sm.webp",
+      "w": 1600,
+      "h": 1178,
+      "caption": "Kill the leader and watch the others elect a new one"
+    },
+    {
+      "src": "/previews/distributed-key-value-store-raft/03.webp",
+      "thumb": "/previews/distributed-key-value-store-raft/03-sm.webp",
+      "w": 1600,
+      "h": 1178,
+      "caption": "Cut the leader off: the majority elects a new one and no write is lost"
+    },
+    {
+      "src": "/previews/distributed-key-value-store-raft/04.webp",
+      "thumb": "/previews/distributed-key-value-store-raft/04-sm.webp",
+      "w": 1600,
+      "h": 1125,
+      "caption": "The command-line client: put, get, append and compare-and-swap"
+    },
+    {
+      "src": "/previews/distributed-key-value-store-raft/05.webp",
+      "thumb": "/previews/distributed-key-value-store-raft/05-sm.webp",
+      "w": 1600,
+      "h": 1262,
+      "caption": "A 60-second chaos run, every answer checked for linearizability"
+    },
+    {
+      "src": "/previews/distributed-key-value-store-raft/06.webp",
+      "thumb": "/previews/distributed-key-value-store-raft/06-sm.webp",
+      "w": 1600,
+      "h": 1178,
+      "caption": "The dashboard in dark mode"
+    }
+  ],
+  "dsa-visualizer-sorting-graphs": [
+    {
+      "src": "/previews/dsa-visualizer-sorting-graphs/01.webp",
+      "thumb": "/previews/dsa-visualizer-sorting-graphs/01-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "Quick sort step by step, with the line of code it's running highlighted"
+    },
+    {
+      "src": "/previews/dsa-visualizer-sorting-graphs/02.webp",
+      "thumb": "/previews/dsa-visualizer-sorting-graphs/02-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "Radix sort dealing the numbers into buckets"
+    },
+    {
+      "src": "/previews/dsa-visualizer-sorting-graphs/03.webp",
+      "thumb": "/previews/dsa-visualizer-sorting-graphs/03-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "A* search finding the shortest path through a maze"
+    },
+    {
+      "src": "/previews/dsa-visualizer-sorting-graphs/04.webp",
+      "thumb": "/previews/dsa-visualizer-sorting-graphs/04-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "Deleting a node from a binary search tree"
+    },
+    {
+      "src": "/previews/dsa-visualizer-sorting-graphs/05.webp",
+      "thumb": "/previews/dsa-visualizer-sorting-graphs/05-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "A min-heap shown as a tree and as an array"
+    },
+    {
+      "src": "/previews/dsa-visualizer-sorting-graphs/06.webp",
+      "thumb": "/previews/dsa-visualizer-sorting-graphs/06-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "Merge sort in the dark theme"
+    }
+  ],
+  "hostel-management-system": [
+    {
+      "src": "/previews/hostel-management-system/01.webp",
+      "thumb": "/previews/hostel-management-system/01-sm.webp",
+      "w": 1280,
+      "h": 720,
+      "caption": "The warden's dashboard: beds, students, fees due, complaints and visitors"
+    },
+    {
+      "src": "/previews/hostel-management-system/02.webp",
+      "thumb": "/previews/hostel-management-system/02-sm.webp",
+      "w": 1280,
+      "h": 720,
+      "caption": "Rooms with live bed occupancy"
+    },
+    {
+      "src": "/previews/hostel-management-system/03.webp",
+      "thumb": "/previews/hostel-management-system/03-sm.webp",
+      "w": 1280,
+      "h": 720,
+      "caption": "Fees: bill a whole term at once and record payments"
+    },
+    {
+      "src": "/previews/hostel-management-system/04.webp",
+      "thumb": "/previews/hostel-management-system/04-sm.webp",
+      "w": 1280,
+      "h": 720,
+      "caption": "A printable fee receipt"
+    },
+    {
+      "src": "/previews/hostel-management-system/05.webp",
+      "thumb": "/previews/hostel-management-system/05-sm.webp",
+      "w": 1280,
+      "h": 720,
+      "caption": "Complaints: update the status and reply to the student"
+    },
+    {
+      "src": "/previews/hostel-management-system/06.webp",
+      "thumb": "/previews/hostel-management-system/06-sm.webp",
+      "w": 1280,
+      "h": 720,
+      "caption": "The student's own portal: room, fees and complaints"
+    }
+  ],
+  "library-management-system": [
+    {
+      "src": "/previews/library-management-system/01.webp",
+      "thumb": "/previews/library-management-system/01-sm.webp",
+      "w": 1280,
+      "h": 720,
+      "caption": "The librarian's dashboard: copies, loans, overdue books and fines"
+    },
+    {
+      "src": "/previews/library-management-system/02.webp",
+      "thumb": "/previews/library-management-system/02-sm.webp",
+      "w": 1280,
+      "h": 720,
+      "caption": "The catalogue, with search and the copies on the shelf"
+    },
+    {
+      "src": "/previews/library-management-system/03.webp",
+      "thumb": "/previews/library-management-system/03-sm.webp",
+      "w": 1280,
+      "h": 720,
+      "caption": "Issue a book by member ID and ISBN"
+    },
+    {
+      "src": "/previews/library-management-system/04.webp",
+      "thumb": "/previews/library-management-system/04-sm.webp",
+      "w": 1280,
+      "h": 720,
+      "caption": "Overdue books, with the fine so far"
+    },
+    {
+      "src": "/previews/library-management-system/05.webp",
+      "thumb": "/previews/library-management-system/05-sm.webp",
+      "w": 1280,
+      "h": 720,
+      "caption": "A member's loans, fines and borrowing history"
+    },
+    {
+      "src": "/previews/library-management-system/06.webp",
+      "thumb": "/previews/library-management-system/06-sm.webp",
+      "w": 1280,
+      "h": 720,
+      "caption": "Reports, with an Excel download"
+    }
+  ],
+  "mini-compiler-toy-language": [
+    {
+      "src": "/previews/mini-compiler-toy-language/01.webp",
+      "thumb": "/previews/mini-compiler-toy-language/01-sm.webp",
+      "w": 1600,
+      "h": 938,
+      "caption": "Running programs written in the new language"
+    },
+    {
+      "src": "/previews/mini-compiler-toy-language/02.webp",
+      "thumb": "/previews/mini-compiler-toy-language/02-sm.webp",
+      "w": 1600,
+      "h": 1130,
+      "caption": "Clear compile errors, with hints, before the program runs"
+    },
+    {
+      "src": "/previews/mini-compiler-toy-language/03.webp",
+      "thumb": "/previews/mini-compiler-toy-language/03-sm.webp",
+      "w": 1600,
+      "h": 885,
+      "fit": "contain",
+      "caption": "Runtime errors with a call stack"
+    },
+    {
+      "src": "/previews/mini-compiler-toy-language/04.webp",
+      "thumb": "/previews/mini-compiler-toy-language/04-sm.webp",
+      "w": 1600,
+      "h": 1130,
+      "caption": "The interactive REPL"
+    },
+    {
+      "src": "/previews/mini-compiler-toy-language/05.webp",
+      "thumb": "/previews/mini-compiler-toy-language/05-sm.webp",
+      "w": 1600,
+      "h": 1036,
+      "caption": "The bytecode the compiler generates"
+    },
+    {
+      "src": "/previews/mini-compiler-toy-language/06.webp",
+      "thumb": "/previews/mini-compiler-toy-language/06-sm.webp",
+      "w": 1600,
+      "h": 1209,
+      "caption": "The syntax tree, with the types the checker worked out"
+    }
+  ],
+  "neural-network-digit-recognizer": [
+    {
+      "src": "/previews/neural-network-digit-recognizer/01.webp",
+      "thumb": "/previews/neural-network-digit-recognizer/01-sm.webp",
+      "w": 1600,
+      "h": 1328,
+      "caption": "Draw a digit and three networks read it as you draw"
+    },
+    {
+      "src": "/previews/neural-network-digit-recognizer/02.webp",
+      "thumb": "/previews/neural-network-digit-recognizer/02-sm.webp",
+      "w": 1600,
+      "h": 868,
+      "fit": "contain",
+      "caption": "Peek inside: the filters the CNN learned and what they see in your digit"
+    },
+    {
+      "src": "/previews/neural-network-digit-recognizer/03.webp",
+      "thumb": "/previews/neural-network-digit-recognizer/03-sm.webp",
+      "w": 1600,
+      "h": 1565,
+      "caption": "Try real handwriting from the MNIST test set"
+    },
+    {
+      "src": "/previews/neural-network-digit-recognizer/04.webp",
+      "thumb": "/previews/neural-network-digit-recognizer/04-sm.webp",
+      "w": 1600,
+      "h": 1328,
+      "caption": "Upload a photo of a digit written on paper"
+    },
+    {
+      "src": "/previews/neural-network-digit-recognizer/05.webp",
+      "thumb": "/previews/neural-network-digit-recognizer/05-sm.webp",
+      "w": 1475,
+      "h": 2000,
+      "caption": "Dark mode, with the feature maps open"
+    },
+    {
+      "src": "/previews/neural-network-digit-recognizer/06.webp",
+      "thumb": "/previews/neural-network-digit-recognizer/06-sm.webp",
+      "w": 1600,
+      "h": 801,
+      "fit": "contain",
+      "caption": "The command line: predict, and a summary of the network"
+    }
+  ],
+  "password-manager-zero-knowledge": [
+    {
+      "src": "/previews/password-manager-zero-knowledge/01.webp",
+      "thumb": "/previews/password-manager-zero-knowledge/01-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "The vault: every login is encrypted on your device"
+    },
+    {
+      "src": "/previews/password-manager-zero-knowledge/02.webp",
+      "thumb": "/previews/password-manager-zero-knowledge/02-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "Vault health: breached, weak, reused and old passwords"
+    },
+    {
+      "src": "/previews/password-manager-zero-knowledge/03.webp",
+      "thumb": "/previews/password-manager-zero-knowledge/03-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "The breach check warns when a password has appeared in a data leak"
+    },
+    {
+      "src": "/previews/password-manager-zero-knowledge/04.webp",
+      "thumb": "/previews/password-manager-zero-knowledge/04-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "A generator for strong passwords and passphrases"
+    },
+    {
+      "src": "/previews/password-manager-zero-knowledge/05.webp",
+      "thumb": "/previews/password-manager-zero-knowledge/05-sm.webp",
+      "w": 1600,
+      "h": 688,
+      "fit": "contain",
+      "caption": "The browser extension fills in the login form"
+    },
+    {
+      "src": "/previews/password-manager-zero-knowledge/06.webp",
+      "thumb": "/previews/password-manager-zero-knowledge/06-sm.webp",
+      "w": 1600,
+      "h": 726,
+      "fit": "contain",
+      "caption": "What the server stores: only ciphertext it can't read"
+    }
+  ],
+  "realtime-collaborative-whiteboard": [
+    {
+      "src": "/previews/realtime-collaborative-whiteboard/01.webp",
+      "thumb": "/previews/realtime-collaborative-whiteboard/01-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "Two people on one board, with each other's live cursors"
+    },
+    {
+      "src": "/previews/realtime-collaborative-whiteboard/02.webp",
+      "thumb": "/previews/realtime-collaborative-whiteboard/02-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "Select anything and change its colour and style"
+    },
+    {
+      "src": "/previews/realtime-collaborative-whiteboard/03.webp",
+      "thumb": "/previews/realtime-collaborative-whiteboard/03-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "Share an edit link or a view-only link"
+    },
+    {
+      "src": "/previews/realtime-collaborative-whiteboard/04.webp",
+      "thumb": "/previews/realtime-collaborative-whiteboard/04-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "Keep drawing offline; changes are sent when you reconnect"
+    },
+    {
+      "src": "/previews/realtime-collaborative-whiteboard/05.webp",
+      "thumb": "/previews/realtime-collaborative-whiteboard/05-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "All your boards, with thumbnails"
+    },
+    {
+      "src": "/previews/realtime-collaborative-whiteboard/06.webp",
+      "thumb": "/previews/realtime-collaborative-whiteboard/06-sm.webp",
+      "w": 1600,
+      "h": 1100,
+      "caption": "Export the board as a PNG"
+    }
+  ],
+  "sales-analytics-dashboard-streamlit": [
+    {
+      "src": "/previews/sales-analytics-dashboard-streamlit/01.webp",
+      "thumb": "/previews/sales-analytics-dashboard-streamlit/01-sm.webp",
+      "w": 1280,
+      "h": 900,
+      "caption": "Overview: revenue, orders and customers at a glance"
+    },
+    {
+      "src": "/previews/sales-analytics-dashboard-streamlit/02.webp",
+      "thumb": "/previews/sales-analytics-dashboard-streamlit/02-sm.webp",
+      "w": 1280,
+      "h": 900,
+      "caption": "Revenue by month, region and category, with automatic insights"
+    },
+    {
+      "src": "/previews/sales-analytics-dashboard-streamlit/03.webp",
+      "thumb": "/previews/sales-analytics-dashboard-streamlit/03-sm.webp",
+      "w": 1280,
+      "h": 900,
+      "caption": "Trends over time, by day, week or month"
+    },
+    {
+      "src": "/previews/sales-analytics-dashboard-streamlit/04.webp",
+      "thumb": "/previews/sales-analytics-dashboard-streamlit/04-sm.webp",
+      "w": 1280,
+      "h": 900,
+      "caption": "Top customers and top products"
+    },
+    {
+      "src": "/previews/sales-analytics-dashboard-streamlit/05.webp",
+      "thumb": "/previews/sales-analytics-dashboard-streamlit/05-sm.webp",
+      "w": 1280,
+      "h": 900,
+      "caption": "A Prophet forecast of the coming days, holidays included"
+    },
+    {
+      "src": "/previews/sales-analytics-dashboard-streamlit/06.webp",
+      "thumb": "/previews/sales-analytics-dashboard-streamlit/06-sm.webp",
+      "w": 1280,
+      "h": 900,
+      "caption": "Exactly what the data cleaning fixed"
+    }
+  ],
+  "sentiment-analysis-nlp": [
+    {
+      "src": "/previews/sentiment-analysis-nlp/01.webp",
+      "thumb": "/previews/sentiment-analysis-nlp/01-sm.webp",
+      "w": 1600,
+      "h": 1458,
+      "caption": "A positive review, with the words that pushed it there"
+    },
+    {
+      "src": "/previews/sentiment-analysis-nlp/02.webp",
+      "thumb": "/previews/sentiment-analysis-nlp/02-sm.webp",
+      "w": 1600,
+      "h": 1458,
+      "caption": "A negative review: every word coloured by its pull"
+    },
+    {
+      "src": "/previews/sentiment-analysis-nlp/03.webp",
+      "thumb": "/previews/sentiment-analysis-nlp/03-sm.webp",
+      "w": 1600,
+      "h": 1458,
+      "caption": "Batch mode: score a whole CSV of reviews at once"
+    },
+    {
+      "src": "/previews/sentiment-analysis-nlp/04.webp",
+      "thumb": "/previews/sentiment-analysis-nlp/04-sm.webp",
+      "w": 1600,
+      "h": 1458,
+      "caption": "Handles mixed reviews like “not the best film ever, but genuinely funny”"
+    },
+    {
+      "src": "/previews/sentiment-analysis-nlp/05.webp",
+      "thumb": "/previews/sentiment-analysis-nlp/05-sm.webp",
+      "w": 1600,
+      "h": 1082,
+      "caption": "The command line: accuracy, confusion matrix and predictions"
+    }
+  ],
+  "web-vulnerability-scanner": [
+    {
+      "src": "/previews/web-vulnerability-scanner/01.webp",
+      "thumb": "/previews/web-vulnerability-scanner/01-sm.webp",
+      "w": 1600,
+      "h": 1600,
+      "caption": "The report: findings ranked by severity and mapped to the OWASP Top 10"
+    },
+    {
+      "src": "/previews/web-vulnerability-scanner/02.webp",
+      "thumb": "/previews/web-vulnerability-scanner/02-sm.webp",
+      "w": 1600,
+      "h": 1600,
+      "caption": "Each finding shows where it was found and how to fix it"
+    },
+    {
+      "src": "/previews/web-vulnerability-scanner/03.webp",
+      "thumb": "/previews/web-vulnerability-scanner/03-sm.webp",
+      "w": 1290,
+      "h": 2000,
+      "caption": "Scanning a practice site from the terminal"
+    },
+    {
+      "src": "/previews/web-vulnerability-scanner/04.webp",
+      "thumb": "/previews/web-vulnerability-scanner/04-sm.webp",
+      "w": 1429,
+      "h": 2000,
+      "caption": "The report in dark mode"
+    }
+  ]
+};

@@ -315,7 +315,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     title: "Handwritten Digit Recognizer: Neural Network from Scratch",
     summary: "Draw a digit and a neural network you wrote yourself reads it live — 99.4% on MNIST.",
     description:
-      "A complete digit recogniser with no deep-learning framework: every layer, the back-propagation, the convolution and the Adam optimiser are plain NumPy, and every gradient is checked numerically. A small CNN reads 99.40% of the 10,000 MNIST test digits. Draw on the web page or upload a photo, compare three networks live and look inside at what the CNN learned.",
+      "A complete digit recognizer with no deep-learning framework: every layer, the back-propagation, the convolution and the Adam optimizer are plain NumPy, and every gradient is checked numerically. A small CNN reads 99.40% of the 10,000 MNIST test digits. Draw on the web page or upload a photo, compare three networks live and look inside at what the CNN learned.",
     features: [
       "CNN, MLP and softmax regression written from scratch in NumPy",
       "99.40% accuracy on the 10,000 MNIST test digits",

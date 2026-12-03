@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { categoryEmoji } from "@/lib/catalog";
+import type { GalleryImage } from "@/lib/types";
 
 /**
  * Artwork for a project, drawn on the server from its track: a browser full of code for web,
@@ -331,24 +332,35 @@ export default function CoverArt({
   category,
   seed,
   tall = false,
+  shot,
   children,
 }: {
   category: string;
   seed: string;
   tall?: boolean;
+  /** A real screenshot to show peeking out of the art (ready-made projects have them). */
+  shot?: GalleryImage;
   children?: ReactNode;
 }) {
   const r = seeded(seed);
   const draw = ART[category] ?? browser;
   const tilt = Math.round(r() * 16 - 8);
+  const upright = !!shot?.w && !!shot.h && shot.h > shot.w;
   return (
-    <div className={`cover cat-${category}${tall ? " tall" : ""}`}>
+    <div className={`cover cat-${category}${tall ? " tall" : ""}${shot ? " has-shot" : ""}`}>
       <svg className="art" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden>
         {draw(r)}
       </svg>
-      <span className="cover-emoji" style={{ rotate: `${tilt}deg` }} aria-hidden>
-        {categoryEmoji(category)}
-      </span>
+      {shot ? (
+        <span className={`cover-shot${upright ? " tall" : ""}`} aria-hidden>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={shot.thumb || shot.src} alt="" loading="lazy" decoding="async" />
+        </span>
+      ) : (
+        <span className="cover-emoji" style={{ rotate: `${tilt}deg` }} aria-hidden>
+          {categoryEmoji(category)}
+        </span>
+      )}
       {children}
     </div>
   );

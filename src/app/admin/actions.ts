@@ -32,7 +32,8 @@ import {
   updateOrder,
 } from "@/lib/data";
 import { normalizeSettings, type Addon, type RushRule } from "@/lib/settings";
-import { int, list, longText, normalizePhone, num, safeUrl, slugify, splitLines, splitList, text } from "@/lib/validate";
+import { parseGalleryText } from "@/lib/gallery";
+import { int, list, longText, normalizePhone, num, safeLink, safeUrl, slugify, splitLines, splitList, text } from "@/lib/validate";
 
 export type FormState = { error?: string; ok?: string } | null;
 
@@ -164,7 +165,8 @@ export async function deleteOrderAction(fd: FormData) {
 export async function saveProjectAction(_prev: FormState, fd: FormData): Promise<FormState> {
   await requireAdmin();
   const id = int(fd, "id", 1, 2_000_000_000) ?? undefined;
-  if (id && !(await getProject(id))) return { error: "This project no longer exists." };
+  const existing = id ? await getProject(id) : null;
+  if (id && !existing) return { error: "This project no longer exists." };
   const title = text(fd, "title", 160);
   if (title.length < 3) return { error: "Give the project a title." };
   const slug = slugify(text(fd, "slug", 90) || title);
@@ -177,8 +179,10 @@ export async function saveProjectAction(_prev: FormState, fd: FormData): Promise
   if (price == null) return { error: "Enter a price." };
   const level = text(fd, "level", 10);
   const demoText = text(fd, "demoUrl", 500);
-  const demoUrl = safeUrl(demoText);
-  if (demoText && !demoUrl) return { error: "The demo video link must be a web address (YouTube, Loom, Google Drive…)." };
+  const demoUrl = safeLink(demoText);
+  if (demoText && !demoUrl) return { error: "The demo video link must be a web address (YouTube, Loom, Google Drive…) or a file on this site (/demos/…)." };
+  const shots = parseGalleryText(longText(fd, "gallery", 8000), existing?.gallery ?? []);
+  if (shots.badLine) return { error: `Screenshot line ${shots.badLine} needs an image link: a web address (https://…) or a file on this site (/previews/…).` };
   const liveText = text(fd, "liveUrl", 500);
   const liveUrl = safeUrl(liveText);
   if (liveText && !liveUrl) return { error: "The live demo link must be a web address (https://…)." };
@@ -203,6 +207,7 @@ export async function saveProjectAction(_prev: FormState, fd: FormData): Promise
       imageUrl: "",
       demoUrl,
       liveUrl,
+      gallery: shots.gallery,
       featured: !!text(fd, "featured"),
       active: !!text(fd, "active"),
     },

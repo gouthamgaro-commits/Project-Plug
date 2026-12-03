@@ -20,6 +20,8 @@ export type Project = {
   demoUrl: string;
   /** A deployed copy students can try. */
   liveUrl: string;
+  /** Screenshots shown on the project page (and the first one on its card). */
+  gallery: GalleryImage[];
   featured: boolean;
   /** The files are already built and tested, so an order unlocks instantly. Store-safe: this is
    * only the fact that it's ready — never the private files link or the owner's internal note. */
@@ -28,6 +30,22 @@ export type Project = {
   ordersCount: number;
   createdAt: Date;
   updatedAt: Date;
+};
+
+/** One screenshot of a project. */
+export type GalleryImage = {
+  /** The full-size image: a file on this site ("/previews/…") or an https link. */
+  src: string;
+  /** A smaller copy for the strip and the cards; the full image is used when there's none. */
+  thumb?: string;
+  /** Size of the full image in pixels, so the page can keep its space while it loads. */
+  w?: number;
+  h?: number;
+  /** For thumbnails: "contain" shows the whole image on a coloured tile (phone screenshots, very
+   *  wide ones); otherwise it fills the tile from the top left, where pages keep their most
+   *  important part. The big view always shows the whole image. */
+  fit?: "contain";
+  caption?: string;
 };
 
 /** What the student asked for, kept with the order. */

@@ -2,6 +2,7 @@ import "server-only";
 import { randomBytes, randomInt } from "node:crypto";
 import { BUDGETS, type LevelId, type Status } from "./catalog";
 import { sql, transaction, type Query } from "./db";
+import { cleanGallery } from "./gallery";
 import { normalizeSettings, type Settings } from "./settings";
 import type { Message, Order, OrderDetails, Payment, Project, ReferralReward, Review, SquadMember } from "./types";
 
@@ -11,7 +12,7 @@ type ProjectRow = {
   id: number; slug: string; title: string; summary: string; description: string; features: string[];
   branches: string[]; category: string; level: LevelId; difficulty: number; price: number;
   tech: string[]; includes: string[]; delivery_days: number; image_url: string; demo_url: string | null;
-  live_url: string | null; featured: boolean; ready_at: Date | null;
+  live_url: string | null; gallery: unknown; featured: boolean; ready_at: Date | null;
   active: boolean; orders_count: number; created_at: Date; updated_at: Date;
 };
 
@@ -22,7 +23,7 @@ function toProject(r: ProjectRow): Project {
     difficulty: Math.min(4, Math.max(1, Number(r.difficulty))) as Project["difficulty"],
     price: Number(r.price), tech: r.tech ?? [], includes: r.includes ?? [],
     deliveryDays: Number(r.delivery_days), imageUrl: r.image_url ?? "", demoUrl: r.demo_url ?? "",
-    liveUrl: r.live_url ?? "", featured: r.featured, readyMade: r.ready_at != null,
+    liveUrl: r.live_url ?? "", gallery: cleanGallery(r.gallery), featured: r.featured, readyMade: r.ready_at != null,
     active: r.active, ordersCount: Number(r.orders_count), createdAt: r.created_at, updatedAt: r.updated_at,
   };
 }
@@ -190,22 +191,23 @@ export async function saveProject(p: ProjectInput, id?: number): Promise<number>
   const values = [
     p.slug, p.title, p.summary, p.description, p.features, p.branches, p.category, p.level, p.difficulty,
     p.price, p.tech, p.includes, p.deliveryDays, p.imageUrl, p.featured, p.active, p.demoUrl, p.liveUrl,
+    JSON.stringify(cleanGallery(p.gallery)),
   ];
   if (id) {
     await sql(
       `update store.projects set slug = $1, title = $2, summary = $3, description = $4, features = $5,
          branches = $6, category = $7, level = $8, difficulty = $9, price = $10, tech = $11, includes = $12,
          delivery_days = $13, image_url = $14, featured = $15, active = $16, demo_url = $17, live_url = $18,
-         updated_at = now()
-       where id = $19`,
+         gallery = $19::jsonb, updated_at = now()
+       where id = $20`,
       [...values, id],
     );
     return id;
   }
   const rows = await sql<{ id: number }>(
     `insert into store.projects (slug, title, summary, description, features, branches, category, level,
-       difficulty, price, tech, includes, delivery_days, image_url, featured, active, demo_url, live_url)
-     values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18) returning id`,
+       difficulty, price, tech, includes, delivery_days, image_url, featured, active, demo_url, live_url, gallery)
+     values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19::jsonb) returning id`,
     values,
   );
   return rows[0].id;

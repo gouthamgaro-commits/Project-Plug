@@ -83,6 +83,16 @@ export function safeUrl(s: string): string {
   }
 }
 
+/**
+ * Like safeUrl, but also accepts a file on this site, such as "/demos/x.mp4" or "/previews/x.webp"
+ * (kept as typed). "//host/…" would leave the site, so it isn't a site path.
+ */
+export function safeLink(s: string): string {
+  const v = (s || "").trim();
+  if (v.startsWith("/")) return !v.startsWith("//") && !/[\s\\"'<>]/.test(v) ? v : "";
+  return safeUrl(v);
+}
+
 export function slugify(s: string) {
   return (
     (s || "")

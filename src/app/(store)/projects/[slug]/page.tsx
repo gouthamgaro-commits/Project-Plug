@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CoverArt from "@/components/CoverArt";
 import DemoVideo from "@/components/DemoVideo";
+import Gallery from "@/components/Gallery";
 import { WhatsAppIcon } from "@/components/Icons";
 import { RatingLine, ReviewCard } from "@/components/Reviews";
 import { Meter, ProjectCard } from "@/components/Ui";
@@ -127,6 +128,15 @@ export default async function ProjectPage({ params }: { params: Params }) {
               </div>
             </div>
           </section>
+
+          {p.gallery.length > 0 && (
+            <section className={`card card-pad stack cat-${p.category}`} id="screens" aria-labelledby="screens-title">
+              <h2 className="card-title" id="screens-title">
+                screenshots 📸
+              </h2>
+              <Gallery images={p.gallery} title={p.title} />
+            </section>
+          )}
 
           {(p.demoUrl || p.liveUrl) && (
             <section className="card card-pad stack" id="demo">

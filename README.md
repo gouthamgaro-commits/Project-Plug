@@ -35,6 +35,7 @@ The name is only a default: change it, the tagline and everything else in **Admi
 - **Browse 68 sample projects** (₹12,000 – ₹38,000) in 15 tracks: 🌐 web apps & bots, 📱 mobile, 🤖 AI/ML, 📊 data, 🔐 cyber, ⛓️ web3, 🎮 games, ☁️ cloud & DevOps, 🧠 core CS (compilers, distributed systems, DSA), plus 🔌 IoT, ⚡ power & EV, 💾 VLSI, 📐 CAD, 🛠️ mechanical builds and 🧪 research. Filter by track, difficulty (Easy, Medium, Hard, Expert), budget, what it's for (mini project, final-year/capstone, portfolio/bootcamp) and field of study. Every project has its own artwork drawn from its track.
 - **See exactly what they get:** source code, docs/report, slides, demo video, viva or interview Q&A, a README and deployment help for portfolio projects, and the hardware kit or working model for hardware projects.
 - **Watch it working:** a project can have a demo video (YouTube, Shorts, Vimeo, Loom, Google Drive, Instagram or an .mp4) that plays right on its page, and a "try the live demo" link. YouTube loads only when they tap play. Projects with a demo get a "▶ demo" badge in the catalogue.
+- **Look inside before buying:** ready-made projects show a gallery of real screenshots, each with a caption: arrows or a swipe to flip through, thumbnails, and a full-screen viewer for reading the details (long pages scroll). The first screenshot also appears on the project's card.
 - **Read real reviews:** star ratings and reviews from delivered orders only, with a "verified order" badge, your public replies, the average on project cards, and a page of all reviews (`/reviews`). Search engines see the rating too.
 - **Order** at the listed price with optional extras (viva-prep call, code walkthrough video, IEEE paper write-up, priority delivery) and a deadline.
 - **Make an offer instead:** "Make an offer" on any project lets them name their price with a note ("we're a team of 3, this is our budget"). Nothing to pay until you agree.
@@ -59,7 +60,7 @@ The name is only a default: change it, the tagline and everything else in **Admi
 - **Check payments:** search the UTR in your bank or UPI app, then tap **Received** or **Not received**. When the advance is in, the order moves to *In progress* by itself. You can also record cash or bank payments.
 - **Deliver:** upload the files to Google Drive (share with "anyone with the link"), paste the link, set the status to *Delivered*. The student gets a download button.
 - **Ready-made WhatsApp messages** for each stage: price and payment link, payment received, demo ready, files delivered, **ask for a review**, and **share your friend code**.
-- **Catalogue:** add, edit, hide or feature projects, with a demo video link and a live demo link. The form suggests a price from your pricing rules.
+- **Catalogue:** add, edit, hide or feature projects, with a demo video link, a live demo link and screenshots (one per line: `image link | caption`, in the order they should show; up to 12). The form suggests a price from your pricing rules.
 - **Reviews** (`/admin/reviews`): nothing shows until you **Publish** it. Hide or delete reviews, and reply publicly.
 - **Squads:** an order's page shows each teammate's share and what they've paid, payments are labelled "from Priya", and you can record a cash payment against a teammate.
 - **Referrals** (`/admin/referrals`): rewards taken off students' balances, and the ones you owe (students who had nothing left to pay): send the money, then **Mark paid**. Change the friend discount and reward, or turn codes off, in Settings.
@@ -175,5 +176,6 @@ The site is already an installable app (PWA). To list it on Google Play, enter y
 | `src/lib/links.ts` | WhatsApp click-to-chat and UPI payment links. |
 | `src/lib/og.tsx` | Link-preview images (font: Plus Jakarta Sans, SIL Open Font License, `assets/fonts/OFL.txt`). |
 | `scripts/make-icons.mjs` | Draws the app icons in `public/` and `src/app/`. |
+| `scripts/make-previews.mjs` | Makes the screenshot galleries of the ready-made projects from the project library: full-size and thumbnail WebP images in `public/previews/`, and their list in `src/lib/previews.ts`. New databases start with these; after that, edit them in Admin → Projects. |
 
 **Security:** only the server talks to the database; on Supabase, the `store` tables are also closed to Supabase's public API. Order pages are reached through long secret links that search engines don't index. Links typed into forms must start with http(s). Changing `ADMIN_PASSWORD` signs out every device.

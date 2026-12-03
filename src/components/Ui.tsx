@@ -39,7 +39,7 @@ export function ProjectCard({
 }) {
   return (
     <Link href={`/projects/${p.slug}`} className={`pcard cat-${p.category} ${className}`}>
-      <CoverArt category={p.category} seed={p.slug}>
+      <CoverArt category={p.category} seed={p.slug} shot={p.gallery[0]}>
         <span className="cover-tags">
           <span className="glass-chip">{levelName(p.level, true)}</span>
           <span className="glass-chip">

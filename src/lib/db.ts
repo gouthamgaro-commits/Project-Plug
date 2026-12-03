@@ -1,6 +1,7 @@
 import "server-only";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
+import { PREVIEWS } from "./previews";
 import { SCHEMA_SQL, SCHEMA_VERSION } from "./schema";
 import { SEED_PROJECTS } from "./seed";
 
@@ -106,17 +107,21 @@ async function migrate(conn: Conn) {
       for (const p of SEED_PROJECTS) {
         await query(
           `insert into store.projects (slug, title, summary, description, features, branches, category, level,
-             difficulty, price, tech, includes, delivery_days, featured, demo_url, live_url, ready_at)
-           values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)
+             difficulty, price, tech, includes, delivery_days, featured, demo_url, live_url, ready_at, gallery)
+           values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18::jsonb)
            on conflict (slug) do nothing`,
           [
             p.slug, p.title, p.summary, p.description, p.features, p.branches, p.category, p.level,
             p.difficulty, p.price, p.tech, p.includes, p.days, !!p.featured,
-            p.demoUrl ?? "", p.liveUrl ?? "", p.ready ? new Date() : null,
+            p.demoUrl ?? "", p.liveUrl ?? "", p.ready ? new Date() : null, JSON.stringify(PREVIEWS[p.slug] ?? []),
           ],
         );
       }
       await query("insert into store.meta (key, value) values ('seeded', now()::text) on conflict (key) do nothing");
+    }
+    // v6: the ready-made projects get their screenshots, unless the owner has already set some.
+    for (const [slug, gallery] of Object.entries(PREVIEWS)) {
+      await query("update store.projects set gallery = $2::jsonb where slug = $1 and gallery = '[]'::jsonb", [slug, JSON.stringify(gallery)]);
     }
     await query(
       "insert into store.meta (key, value) values ('schema_version', $1) on conflict (key) do update set value = excluded.value",

@@ -5,7 +5,7 @@
  *
  * Raise SCHEMA_VERSION whenever SCHEMA_SQL changes; every statement must be safe to re-run.
  */
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 
 export const SCHEMA_SQL = /* sql */ `
 -- Checked first so the app can run as a login that may not create schemas (one that only owns \`store\`).
@@ -179,6 +179,9 @@ alter table store.payments add column if not exists seat smallint;    -- which t
 alter table store.projects add column if not exists ready_at timestamptz;
 alter table store.projects add column if not exists ready_note text not null default '';
 alter table store.projects add column if not exists files_url text not null default '';
+
+-- v6: screenshots. A list of { src, thumb, w, h, fit, caption }, shown on the project page.
+alter table store.projects add column if not exists gallery jsonb not null default '[]';
 
 -- On Supabase: keep these tables out of its public REST API. Only this app's server reads them.
 do $$

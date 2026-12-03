@@ -3,6 +3,7 @@ import { startTransition, useActionState, useState } from "react";
 import { saveProjectAction } from "@/app/admin/actions";
 import { BRANCHES, CATEGORIES, DIFFICULTIES, INCLUDES, LEVELS } from "@/lib/catalog";
 import { inr } from "@/lib/format";
+import { galleryToText } from "@/lib/gallery";
 import { basePrice } from "@/lib/pricing";
 import type { Readiness } from "@/lib/data";
 import type { Settings } from "@/lib/settings";
@@ -88,7 +89,7 @@ export default function ProjectForm({ project, settings, readiness }: { project?
             <span>
               Demo video link <em>(optional)</em>
             </span>
-            <input className="input" name="demoUrl" type="url" maxLength={500} defaultValue={project?.demoUrl} placeholder="YouTube, Loom, Google Drive, Instagram…" />
+            <input className="input" name="demoUrl" type="text" inputMode="url" maxLength={500} defaultValue={project?.demoUrl} placeholder="YouTube, Loom, Google Drive, Instagram… or /demos/file.mp4" />
             <span className="hint">Plays right on the project page. Projects with a demo sell much better.</span>
           </label>
           <label className="field">
@@ -99,6 +100,21 @@ export default function ProjectForm({ project, settings, readiness }: { project?
             <span className="hint">A working copy students can click around in.</span>
           </label>
         </div>
+        <label className="field">
+          <span>
+            Screenshots <em>(optional, one per line: image link | caption)</em>
+          </span>
+          <textarea
+            className="textarea mono"
+            name="gallery"
+            rows={4}
+            maxLength={8000}
+            defaultValue={galleryToText(project?.gallery ?? [])}
+            placeholder={"https://i.imgur.com/abc123.png | The dashboard\n/previews/your-project/01.webp | Adding a record"}
+            spellCheck={false}
+          />
+          <span className="hint">Shown as a gallery on the project page, in this order; the first one also goes on the project&apos;s card. Up to 12.</span>
+        </label>
       </section>
 
       <section className="card card-pad stack">
