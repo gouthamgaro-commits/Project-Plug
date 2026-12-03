@@ -289,7 +289,7 @@ export const SEED_PROJECTS: SeedProject[] = [
   {
     slug: "sentiment-analysis-nlp",
     title: "Sentiment Analysis Web App (NLP)",
-    summary: "Paste any review and it tells you positive, negative or neutral — with confidence.",
+    summary: "Paste any review and it tells you positive or negative — with confidence and the words that swayed it.",
     description:
       "A text-classification service trained on labelled reviews. The text is cleaned, turned into TF-IDF features and scored by a linear model, then served behind a FastAPI endpoint with a clean web page where you type or paste text and see the sentiment, the confidence and the words that swayed it.",
     features: [
@@ -309,6 +309,30 @@ export const SEED_PROJECTS: SeedProject[] = [
     days: 3,
     ready: true,
     demoUrl: "/demos/sentiment-analysis-nlp.mp4",
+  },
+  {
+    slug: "neural-network-digit-recognizer",
+    title: "Handwritten Digit Recognizer: Neural Network from Scratch",
+    summary: "Draw a digit and a neural network you wrote yourself reads it live — 99.4% on MNIST.",
+    description:
+      "A complete digit recogniser with no deep-learning framework: every layer, the back-propagation, the convolution and the Adam optimiser are plain NumPy, and every gradient is checked numerically. A small CNN reads 99.40% of the 10,000 MNIST test digits. Draw on the web page or upload a photo, compare three networks live and look inside at what the CNN learned.",
+    features: [
+      "CNN, MLP and softmax regression written from scratch in NumPy",
+      "99.40% accuracy on the 10,000 MNIST test digits",
+      "Draw a digit or upload a photo; it's read as you draw",
+      "See inside: learned filters and live feature maps",
+      "Every gradient verified numerically; 142 automated tests",
+    ],
+    branches: ["cse", "aiml", "it"],
+    category: "ai",
+    level: "major",
+    difficulty: 3,
+    price: 18000,
+    tech: ["Python", "NumPy", "FastAPI", "MNIST"],
+    includes: SOFTWARE,
+    days: 3,
+    ready: true,
+    demoUrl: "/demos/neural-network-digit-recognizer.mp4",
   },
   {
     slug: "crop-disease-detection-cnn",
