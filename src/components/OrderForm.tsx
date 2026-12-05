@@ -13,6 +13,8 @@ type Props = {
   project: { slug: string; title: string; price: number; deliveryDays: number; branch: string };
   addons: Addon[];
   advancePercent: number;
+  /** Already built: paid in one go, and the download unlocks once the payment is confirmed. */
+  readyMade?: boolean;
   today: string;
   negotiable: boolean;
   minOfferPercent: number;
@@ -27,6 +29,7 @@ export default function OrderForm({
   project,
   addons,
   advancePercent,
+  readyMade = false,
   today,
   negotiable,
   minOfferPercent,
@@ -53,7 +56,7 @@ export default function OrderForm({
   const toPay = agreed - friendOff;
   const advance = advanceFor(toPay, advancePercent);
   const days = useMemo(() => daysUntil(deadline, today), [deadline, today]);
-  const tight = days != null && days < project.deliveryDays;
+  const tight = !readyMade && days != null && days < project.deliveryDays;
   let n = 0;
 
   return (
@@ -82,7 +85,7 @@ export default function OrderForm({
                 </span>
                 <span className="big">{inr(total)}</span>
                 {fx && <span className="approx">{approx(total, fx)}</span>}
-                <small>We start cooking as soon as the advance lands.</small>
+                <small>{readyMade ? "Your files unlock as soon as we confirm the payment." : "We start cooking as soon as the advance lands."}</small>
               </label>
               <label className="choice offer">
                 <input type="radio" name="pricing" checked={offering} onChange={() => setMode("offer")} />
@@ -169,7 +172,8 @@ export default function OrderForm({
             <input className="input" type="date" name="deadline" min={today} value={deadline} onChange={(e) => setDeadline(e.target.value)} />
           </label>
           <p className="small muted row" style={{ gap: 6 }}>
-            <Clock size={15} aria-hidden /> Usually ready {project.deliveryDays} days after the advance.
+            <Clock size={15} aria-hidden />{" "}
+            {readyMade ? "Already built: you can download it the moment your payment is confirmed." : `Usually ready ${project.deliveryDays} days after the advance.`}
           </p>
           {tight && (
             <div className="notice warn" role="status">
@@ -250,7 +254,11 @@ export default function OrderForm({
               </>
             )}
             <div className="line due">
-              <span>{offering ? "if accepted, pay to start" : "pay now to start"} ({advancePercent}%)</span>
+              <span>
+                {readyMade
+                  ? offering ? "if accepted, pay to unlock" : "pay now to unlock"
+                  : `${offering ? "if accepted, pay to start" : "pay now to start"} (${advancePercent}%)`}
+              </span>
               <span>{offering && !offer ? "—" : inr(advance)}</span>
             </div>
           </div>

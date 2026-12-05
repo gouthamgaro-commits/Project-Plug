@@ -580,7 +580,11 @@ export default async function OrderDetail({ params }: { params: Promise<{ id: st
                         <Download size={13} aria-hidden /> Get the finished files
                       </a>
                     )}
-                    <span className="small muted">Upload them where the student can download them (Google Drive, “anyone with the link”) and paste that link below.</span>
+                    <span className="small muted">
+                      {readiness.filesUrl
+                        ? "When the payments you confirm cover the price, the order is delivered by itself with these files. To deliver it sooner, set the status to Delivered and leave the download link empty: the files link is used."
+                        : "Upload them where the student can download them (Google Drive, “anyone with the link”) and paste that link below."}
+                    </span>
                   </span>
                 </div>
               )}

@@ -16,6 +16,7 @@ import {
   deleteReview,
   getOrder,
   getProject,
+  getReadiness,
   getSettings,
   getSquad,
   markRewardPaid,
@@ -82,8 +83,11 @@ export async function updateOrderAction(_prev: FormState, fd: FormData): Promise
   if (priceText && price == null) return { error: "The price must be a number." };
   if (price == null && !["requested", "cancelled"].includes(status)) return { error: "Set the price before moving the order on." };
   const deliveryText = text(fd, "delivery", 1000);
-  const deliveryLink = safeUrl(deliveryText);
+  let deliveryLink = safeUrl(deliveryText);
   if (deliveryText && !deliveryLink) return { error: "The download link must be a web address (https://…)." };
+  // Delivering a ready-made project by hand: its finished files are the download unless a link is given.
+  const filled = !deliveryLink && status === "delivered" && order.readyMade && !!order.projectId;
+  if (filled) deliveryLink = (await getReadiness(order.projectId!)).filesUrl;
   const discountText = text(fd, "discount", 20);
   const discount = discountText ? int(fd, "discount", 0, 10_000_000) : 0;
   if (discount == null) return { error: "The discount must be a number (0 for none)." };
@@ -108,7 +112,9 @@ export async function updateOrderAction(_prev: FormState, fd: FormData): Promise
         ? "Saved. Add a download link so the student can get the files from their order page."
         : status === "delivered" && unpaid > 0
           ? `Saved. Note: ₹${unpaid.toLocaleString("en-IN")} is still unpaid, and the student can now download the files.`
-          : "Saved.",
+          : filled && deliveryLink
+            ? "Saved. The student can now download the project's finished files from their order page."
+            : "Saved.",
   };
 }
 

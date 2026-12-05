@@ -47,7 +47,8 @@ export default async function ProjectPage({ params }: { params: Params }) {
     projectRatings(),
   ]);
   const fx = await getFx(s.localCurrency);
-  const advance = advanceFor(p.price, s.advancePercent);
+  // A ready-made project is paid in one go and unlocks straight after; others start with an advance.
+  const advance = p.readyMade ? p.price : advanceFor(p.price, s.advancePercent);
   const wa = s.whatsapp
     ? waLink(s.whatsapp, `Hey ${s.brandName}! I'm interested in “${p.title}” (${inr(p.price)}) 👀 ${base}/projects/${p.slug}`)
     : "";
@@ -91,7 +92,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
       <div className="detail">
         <div className="stack">
           <section className={`card detail-hero cat-${p.category}`}>
-            <CoverArt category={p.category} seed={p.slug} tall>
+            <CoverArt category={p.category} seed={p.slug} tall shot={p.gallery[0]}>
               <span className="cover-tags">
                 <span className="glass-chip">
                   {categoryEmoji(p.category)} {categoryName(p.category)}
@@ -99,6 +100,11 @@ export default async function ProjectPage({ params }: { params: Params }) {
                 <span className="glass-chip">
                   <Meter level={p.difficulty} />
                 </span>
+                {p.gallery.length > 1 && (
+                  <a className="glass-chip shots-chip" href="#screens">
+                    📸 {p.gallery.length} screenshots ↓
+                  </a>
+                )}
               </span>
             </CoverArt>
             <div className="dh-body">
@@ -116,7 +122,15 @@ export default async function ProjectPage({ params }: { params: Params }) {
               <p className="lead">{p.summary}</p>
               <div className="row">
                 <span className="days">
-                  <Clock size={14} aria-hidden /> Ready in {p.deliveryDays} days
+                  {p.readyMade ? (
+                    <>
+                      <Zap size={14} aria-hidden /> Download right after payment
+                    </>
+                  ) : (
+                    <>
+                      <Clock size={14} aria-hidden /> Ready in {p.deliveryDays} days
+                    </>
+                  )}
                 </span>
                 <div className="chips">
                   {p.branches.map((b) => (
@@ -240,13 +254,23 @@ export default async function ProjectPage({ params }: { params: Params }) {
               </div>
               {fx && <span className="approx">{approx(p.price, fx)}</span>}
               <span className="small muted">
-                Pay {s.advancePercent}% ({inr(advance)}) to start, the rest after the demo
+                {p.readyMade
+                  ? "Pay once and the whole package unlocks on your order page as soon as we confirm it"
+                  : `Pay ${s.advancePercent}% (${inr(advance)}) to start, the rest after the demo`}
               </span>
               {summary.count > 0 && <RatingLine avg={summary.avg} count={summary.count} href="#reviews" />}
             </div>
             <ul className="facts">
               <li>
-                <Clock size={17} aria-hidden /> Ready in {p.deliveryDays} days
+                {p.readyMade ? (
+                  <>
+                    <Zap size={17} aria-hidden /> Built and tested: download right after payment
+                  </>
+                ) : (
+                  <>
+                    <Clock size={17} aria-hidden /> Ready in {p.deliveryDays} days
+                  </>
+                )}
               </li>
               <li>
                 <Layers size={17} aria-hidden /> {difficultyName(p.difficulty)} difficulty
@@ -273,8 +297,17 @@ export default async function ProjectPage({ params }: { params: Params }) {
             <b>how it works</b>
             <ol className="small" style={{ paddingLeft: 18, display: "grid", gap: 6, margin: 0 }}>
               <li>Lock it in at this price{s.negotiable ? ", or shoot your shot with an offer" : ""}.</li>
-              <li>Pay the {s.advancePercent}% advance (UPI, PayPal or card). We cook 🧑‍🍳</li>
-              <li>See the demo, pay the rest, download everything.</li>
+              {p.readyMade ? (
+                <>
+                  <li>Pay the full amount (UPI, PayPal or card).</li>
+                  <li>Once we confirm it, your order page unlocks the download: code, report, slides, demo video and viva Q&amp;A 🔓</li>
+                </>
+              ) : (
+                <>
+                  <li>Pay the {s.advancePercent}% advance (UPI, PayPal or card). We cook 🧑‍🍳</li>
+                  <li>See the demo, pay the rest, download everything.</li>
+                </>
+              )}
             </ol>
           </div>
         </aside>
@@ -311,7 +344,9 @@ export default async function ProjectPage({ params }: { params: Params }) {
       <div className="sticky-buy">
         <span className="stack-xs grow">
           <b className="price">{inr(p.price)}</b>
-          <span className="tiny muted">{fx ? approx(p.price, fx) : s.negotiable ? "negotiable 🤝" : `${inr(advance)} to start`}</span>
+          <span className="tiny muted">
+            {fx ? approx(p.price, fx) : p.readyMade ? "instant download 🔓" : s.negotiable ? "negotiable 🤝" : `${inr(advance)} to start`}
+          </span>
         </span>
         {s.negotiable && (
           <Link href={`/projects/${p.slug}/order?offer=1`} className="btn btn-offer btn-sm">

@@ -19,7 +19,8 @@ function readFilters(sp: Record<string, string | string[] | undefined>) {
   const budget = BUDGETS.some((b) => b.id === get("budget")) ? get("budget") : "";
   const sort = SORTS.some((s) => s.id === get("sort")) ? get("sort") : "popular";
   const q = get("q").slice(0, 80);
-  return { q, category, branch, difficulty, level, budget, sort };
+  const ready = get("ready") === "1" ? "1" : "";
+  return { q, category, branch, difficulty, level, budget, ready, sort };
 }
 type Filters = ReturnType<typeof readFilters>;
 
@@ -53,6 +54,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: SP 
       difficulty: f.difficulty ? Number(f.difficulty) : undefined,
       level: f.level,
       budget: f.budget,
+      ready: !!f.ready,
       sort: f.sort,
     }),
     getFx(s.localCurrency),
@@ -62,6 +64,7 @@ export default async function ProjectsPage({ searchParams }: { searchParams: SP 
 
   const active: { key: keyof Filters; label: string }[] = [];
   if (f.q) active.push({ key: "q", label: `“${f.q}”` });
+  if (f.ready) active.push({ key: "ready", label: "ready-made only" });
   if (f.branch) active.push({ key: "branch", label: branchName(f.branch) });
   if (f.difficulty) active.push({ key: "difficulty", label: DIFFICULTIES[Number(f.difficulty) - 1].name });
   if (f.budget) active.push({ key: "budget", label: BUDGETS.find((b) => b.id === f.budget)!.name });
@@ -81,6 +84,10 @@ export default async function ProjectsPage({ searchParams }: { searchParams: SP 
             {f.category ? (
               <>
                 <span className="hl">{categoryName(f.category).toLowerCase()}</span> projects
+              </>
+            ) : f.ready ? (
+              <>
+                <span className="hl">ready-made</span> projects ⚡
               </>
             ) : (
               <>
@@ -107,6 +114,9 @@ export default async function ProjectsPage({ searchParams }: { searchParams: SP 
         <div className="hscroll" aria-label="Track">
           <Link className="fpill" href={hrefWith(f, "category", f.category)} aria-current={!f.category ? "true" : undefined}>
             ✨ all
+          </Link>
+          <Link className="fpill" href={hrefWith(f, "ready", "1")} aria-current={f.ready ? "true" : undefined}>
+            ⚡ ready-made
           </Link>
           {CATEGORIES.map((c) => (
             <Link key={c.id} className="fpill" href={hrefWith(f, "category", c.id)} aria-current={f.category === c.id ? "true" : undefined}>

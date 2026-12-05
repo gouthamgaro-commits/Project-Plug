@@ -1,4 +1,4 @@
-import { Clock } from "lucide-react";
+import { Clock, Zap } from "lucide-react";
 import Link from "next/link";
 import { branchName, categoryEmoji, categoryName, difficultyName, levelName, STATUSES, type Status } from "@/lib/catalog";
 import { approx, inr } from "@/lib/format";
@@ -19,9 +19,11 @@ export function Meter({ level, label = true }: { level: number; label?: boolean 
   );
 }
 
-export function StatusBadge({ status, student = false }: { status: Status; student?: boolean }) {
+export function StatusBadge({ status, student = false, label }: { status: Status; student?: boolean; label?: string }) {
   const s = STATUSES[status];
-  return <span className={`badge tone-${s.tone}`}>{student && status !== "delivered" && status !== "cancelled" ? s.student : s.name}</span>;
+  return (
+    <span className={`badge tone-${s.tone}`}>{label ?? (student && status !== "delivered" && status !== "cancelled" ? s.student : s.name)}</span>
+  );
 }
 
 export function ProjectCard({
@@ -76,7 +78,15 @@ export function ProjectCard({
             </span>
           )}
           <span className="days">
-            <Clock size={14} aria-hidden /> {p.deliveryDays} days
+            {p.readyMade ? (
+              <>
+                <Zap size={14} aria-hidden /> instant
+              </>
+            ) : (
+              <>
+                <Clock size={14} aria-hidden /> {p.deliveryDays} days
+              </>
+            )}
           </span>
         </span>
       </div>

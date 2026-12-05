@@ -5,7 +5,7 @@ import { WhatsAppIcon } from "@/components/Icons";
 import { RatingLine, ReviewCard } from "@/components/Reviews";
 import { Meter, ProjectCard } from "@/components/Ui";
 import { CATEGORIES, DIFFICULTIES } from "@/lib/catalog";
-import { categoryCounts, countProjects, getSettings, listProjects, listReviews, projectRatings, reviewSummary } from "@/lib/data";
+import { categoryCounts, countProjects, countReady, getSettings, listProjects, listReviews, projectRatings, reviewSummary } from "@/lib/data";
 import { approx, inr } from "@/lib/format";
 import { getFx } from "@/lib/fx";
 import { waLink } from "@/lib/links";
@@ -34,7 +34,7 @@ const MARQUEE = [
 ];
 
 export default async function Home() {
-  const [s, featured, counts, total, ratings, reviews, summary] = await Promise.all([
+  const [s, featured, counts, total, ratings, reviews, summary, readyTotal] = await Promise.all([
     getSettings(),
     listProjects({ limit: 8 }),
     categoryCounts(),
@@ -42,6 +42,7 @@ export default async function Home() {
     projectRatings(),
     listReviews({ status: "approved", limit: 6 }),
     reviewSummary(),
+    countReady(),
   ]);
   const fx = await getFx(s.localCurrency);
   const wa = s.whatsapp ? waLink(s.whatsapp, `Hey ${s.brandName}! I need help picking a project 👋`) : "";
@@ -51,6 +52,8 @@ export default async function Home() {
   const offer = roundTo(listed * 0.8, 500);
   const deal = roundTo((listed + offer) / 2, 500);
   const shown = total > 10 ? `${Math.floor(total / 5) * 5}+` : String(total);
+  // Ready-made projects come first: when they fill the row, it's the "download today" row.
+  const allReady = featured.length > 0 && featured.every((p) => p.readyMade);
 
   return (
     <main>
@@ -186,11 +189,12 @@ export default async function Home() {
           <div className="container">
             <div className="section-head reveal">
               <div className="stack-xs">
-                <span className="sticker pink">trending rn 🔥</span>
-                <h2 style={{ marginTop: 10 }}>students are grabbing these</h2>
+                <span className="sticker pink">{allReady ? "ready-made ⚡ instant download" : "trending rn 🔥"}</span>
+                <h2 style={{ marginTop: 10 }}>{allReady ? "built, tested & yours today" : "students are grabbing these"}</h2>
+                {allReady && <p className="small muted">Tap one for screenshots and the demo video. Pay once and the code, report, slides and viva Q&amp;A unlock.</p>}
               </div>
-              <Link href="/projects" className="btn">
-                see all {shown} <ArrowRight size={17} aria-hidden strokeWidth={2.6} />
+              <Link href={allReady ? "/projects?ready=1" : "/projects"} className="btn">
+                see all {allReady ? readyTotal : shown} <ArrowRight size={17} aria-hidden strokeWidth={2.6} />
               </Link>
             </div>
             <div className="pgrid four">

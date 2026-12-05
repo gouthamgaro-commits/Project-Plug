@@ -354,7 +354,7 @@ export default function CoverArt({
       {shot ? (
         <span className={`cover-shot${upright ? " tall" : ""}`} aria-hidden>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={shot.thumb || shot.src} alt="" loading="lazy" decoding="async" />
+          <img src={tall ? shot.src : shot.thumb || shot.src} alt="" loading={tall ? "eager" : "lazy"} decoding="async" />
         </span>
       ) : (
         <span className="cover-emoji" style={{ rotate: `${tilt}deg` }} aria-hidden>

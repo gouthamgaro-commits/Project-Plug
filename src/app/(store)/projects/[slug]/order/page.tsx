@@ -41,13 +41,14 @@ export default async function OrderPage({
       <div className="stack-xs">
         <h1 style={{ fontSize: "clamp(26px, 4.6vw, 36px)" }}>{wantsOffer && s.negotiable ? "shoot your shot 🎯" : "lock it in 🔒"}</h1>
         <p className="muted">
-          {p.title} · {inr(p.price)} · ready in {p.deliveryDays} days
+          {p.title} · {inr(p.price)} · {p.readyMade ? "ready-made, instant download 🔓" : `ready in ${p.deliveryDays} days`}
         </p>
       </div>
       <OrderForm
         project={{ slug: p.slug, title: p.title, price: p.price, deliveryDays: p.deliveryDays, branch: p.branches[0] ?? "" }}
         addons={s.addons}
-        advancePercent={s.advancePercent}
+        advancePercent={p.readyMade ? 100 : s.advancePercent}
+        readyMade={p.readyMade}
         today={todayIST()}
         negotiable={s.negotiable}
         minOfferPercent={s.minOfferPercent}

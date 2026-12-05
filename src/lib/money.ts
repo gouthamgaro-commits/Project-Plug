@@ -16,16 +16,20 @@ export function money(o: MoneyInput) {
   const advancePaid = o.price != null && o.paid >= advance;
   let dueNow = 0;
   let dueLabel = "";
+  // An order paid in one go (ready-made projects) has a 100% "advance": call it what it is.
+  const upfront = o.advancePercent >= 100;
   if (o.price != null && o.status !== "cancelled" && o.status !== "requested") {
     if (!advancePaid) {
       dueNow = advance - o.paid;
-      dueLabel = o.paid > 0 ? "rest of the advance" : `advance to start (${o.advancePercent}%)`;
+      dueLabel = upfront
+        ? o.paid > 0 ? "rest of the payment" : "full payment"
+        : o.paid > 0 ? "rest of the advance" : `advance to start (${o.advancePercent}%)`;
     } else if (balance > 0) {
       dueNow = balance;
       dueLabel = o.status === "ready" || o.status === "delivered" ? "balance due" : "balance (pay after the demo)";
     }
   }
-  return { listed, discount, price, advance, balance, advancePaid, fullyPaid: o.price != null && balance === 0, dueNow, dueLabel };
+  return { listed, discount, price, advance, balance, advancePaid, fullyPaid: o.price != null && balance === 0, dueNow, dueLabel, upfront };
 }
 
 /**
@@ -52,7 +56,9 @@ export function seatMoney(o: MoneyInput, size: number, seat: number, payments: P
   if (o.price != null && o.status !== "cancelled" && o.status !== "requested" && !m.fullyPaid) {
     if (!m.advancePaid && paid < advanceShare) {
       dueNow = advanceShare - paid;
-      dueLabel = paid > 0 ? "rest of your advance share" : "your share of the advance";
+      dueLabel = m.upfront
+        ? paid > 0 ? "rest of your share" : "your share"
+        : paid > 0 ? "rest of your advance share" : "your share of the advance";
     } else if (m.advancePaid && paid < share) {
       dueNow = share - paid;
       dueLabel = o.status === "ready" || o.status === "delivered" ? "rest of your share" : "rest of your share (pay after the demo)";

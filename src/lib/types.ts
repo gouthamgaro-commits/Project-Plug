@@ -116,6 +116,8 @@ export type Order = {
   referredBy: number | null;
   /** Taken off the agreed price: a friend's code, referral rewards, or the owner's own discount. */
   discount: number;
+  /** The order is for a ready-made project: it's paid in one go and unlocks the download. */
+  readyMade: boolean;
 };
 
 export type Message = {

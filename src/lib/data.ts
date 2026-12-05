@@ -35,7 +35,7 @@ type OrderRow = {
   estimate_low: number | null; estimate_high: number | null; advance_percent: number;
   deadline_text: string | null; note_for_student: string; admin_notes: string; delivery_link: string;
   created_at: Date; updated_at: Date; paid: number | string | null; pending: number | string | null; unread: boolean;
-  ref_code: string | null; referred_by: number | null; discount: number | null;
+  ref_code: string | null; referred_by: number | null; discount: number | null; ready_made: boolean | null;
 };
 
 function toOrder(r: OrderRow): Order {
@@ -50,6 +50,7 @@ function toOrder(r: OrderRow): Order {
     noteForStudent: r.note_for_student, adminNotes: r.admin_notes, deliveryLink: r.delivery_link,
     createdAt: r.created_at, updatedAt: r.updated_at, paid: Number(r.paid ?? 0), pending: Number(r.pending ?? 0),
     unread: !!r.unread, refCode: r.ref_code ?? "", referredBy: r.referred_by, discount: Number(r.discount ?? 0),
+    readyMade: !!r.ready_made,
   };
 }
 
@@ -89,6 +90,8 @@ export type ProjectFilters = {
   difficulty?: number;
   level?: string;
   budget?: string;
+  /** Only projects that are already built and can be downloaded right after payment. */
+  ready?: boolean;
   sort?: string;
   includeHidden?: boolean;
   limit?: number;
@@ -123,6 +126,7 @@ export async function listProjects(f: ProjectFilters = {}): Promise<Project[]> {
   if (f.category) add("category = ?", f.category);
   if (f.difficulty) add("difficulty = ?", f.difficulty);
   if (f.level) add("level = ?", f.level);
+  if (f.ready) where.push("ready_at is not null");
   const budget = BUDGETS.find((b) => b.id === f.budget);
   if (budget) {
     add("price >= ?", budget.min);
@@ -133,7 +137,7 @@ export async function listProjects(f: ProjectFilters = {}): Promise<Project[]> {
     : f.sort === "price-desc" ? "price desc, title"
     : f.sort === "easy" ? "difficulty asc, price asc"
     : f.sort === "new" ? "created_at desc, id desc"
-    : "featured desc, orders_count desc, id asc";
+    : "(ready_at is not null) desc, featured desc, orders_count desc, id asc";
   const limit = Math.min(500, Math.max(1, f.limit ?? 200));
   const rows = await sql<ProjectRow>(
     `select * from store.projects ${where.length ? "where " + where.join(" and ") : ""} order by ${order} limit ${limit}`,
@@ -156,7 +160,7 @@ export async function relatedProjects(p: Project, limit = 3): Promise<Project[]>
   const rows = await sql<ProjectRow>(
     `select * from store.projects
      where active and id <> $1 and (category = $2 or branches && $3)
-     order by (category = $2) desc, featured desc, abs(price - $4) asc
+     order by (category = $2) desc, (ready_at is not null) desc, featured desc, abs(price - $4) asc
      limit $5`,
     [p.id, p.category, p.branches, p.price, limit],
   );
@@ -275,7 +279,7 @@ export async function deleteProject(id: number) {
 // ── Orders ─────────────────────────────────────────────────────────────────────────────
 
 const ORDER_SELECT = `
-  select o.*, o.deadline::text as deadline_text, p.slug as project_slug,
+  select o.*, o.deadline::text as deadline_text, p.slug as project_slug, (p.ready_at is not null) as ready_made,
     coalesce((select sum(amount) from store.payments where order_id = o.id and status = 'verified'), 0)::int as paid,
     coalesce((select sum(amount) from store.payments where order_id = o.id and status = 'submitted'), 0)::int as pending,
     exists (select 1 from store.messages m where m.order_id = o.id and m.sender = 'student'
@@ -598,6 +602,7 @@ export async function addPayment(p: {
     );
     if (p.verified) {
       await startWorkIfAdvancePaid(query, p.orderId);
+      await unlockIfPaidInFull(query, p.orderId);
       await rewardReferrer(query, p.orderId);
     }
   });
@@ -605,7 +610,8 @@ export async function addPayment(p: {
 
 /**
  * Marks a payment checked (or rejected). When the advance is now covered on an order that
- * was waiting for it, the order moves to "In progress" by itself.
+ * was waiting for it, the order moves to "In progress" by itself, and a ready-made project
+ * that is now paid in full is delivered (see unlockIfPaidInFull).
  */
 export async function decidePayment(paymentId: number, verified: boolean) {
   await transaction(async (query) => {
@@ -615,6 +621,7 @@ export async function decidePayment(paymentId: number, verified: boolean) {
     );
     if (verified && rows[0]) {
       await startWorkIfAdvancePaid(query, rows[0].order_id);
+      await unlockIfPaidInFull(query, rows[0].order_id);
       await rewardReferrer(query, rows[0].order_id);
     }
   });
@@ -628,6 +635,37 @@ async function startWorkIfAdvancePaid(query: Query, orderId: number) {
            >= round((o.price - least(o.discount, o.price)) * o.advance_percent / 100.0)`,
     [orderId],
   );
+}
+
+/**
+ * A ready-made project is delivered as soon as it is paid in full: the order is marked delivered
+ * with the project's finished-files link (unless the owner already gave it one), so the student's
+ * page shows the download, and a chat message tells them. Orders for projects without a files
+ * link are left for the owner to deliver by hand.
+ */
+async function unlockIfPaidInFull(query: Query, orderId: number) {
+  const [done] = await query<{ addons: unknown }>(
+    `update store.orders o set status = 'delivered',
+       delivery_link = case when o.delivery_link = '' then p.files_url else o.delivery_link end,
+       updated_at = now()
+     from store.projects p
+     where o.id = $1 and p.id = o.project_id and o.kind = 'catalog'
+       and p.ready_at is not null and p.files_url <> ''
+       and o.status in ('quoted', 'in_progress', 'ready') and o.price is not null
+       and (select coalesce(sum(amount), 0) from store.payments where order_id = o.id and status = 'verified')
+           >= o.price - least(o.discount, o.price)
+     returning o.details -> 'addons' as addons`,
+    [orderId],
+  );
+  if (!done) return;
+  const extras = Array.isArray(done.addons)
+    ? (done.addons as { name?: unknown }[]).map((a) => (typeof a?.name === "string" ? a.name : "")).filter(Boolean)
+    : [];
+  await query("insert into store.messages (order_id, sender, body) values ($1, 'owner', $2)", [
+    orderId,
+    "Payment confirmed, your project is unlocked 🔓 Tap “download project files” above to get the code, report, slides, demo video and viva questions. The README inside walks you through running it." +
+      (extras.length ? ` We'll message you here to sort out your extras: ${extras.join(", ")}.` : ""),
+  ]);
 }
 
 /**

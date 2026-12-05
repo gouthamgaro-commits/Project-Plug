@@ -100,7 +100,10 @@ async function forgetReferral() {
   (await cookies()).delete(REF_COOKIE);
 }
 
-/** A student orders a ready-made project from the catalogue. The price is fixed, so it waits for the advance. */
+/**
+ * A student orders a project from the catalogue. The price is fixed, so it waits for the advance.
+ * A ready-made project is paid in one go instead, and its download unlocks once that's confirmed.
+ */
 export async function placeOrder(_prev: FormState, fd: FormData): Promise<FormState> {
   if (text(fd, "website")) return { error: "Something went wrong. Please try again." }; // filled only by bots
   const project = await getProjectBySlug(text(fd, "slug", 100));
@@ -140,7 +143,7 @@ export async function placeOrder(_prev: FormState, fd: FormData): Promise<FormSt
       price: offer ? (instant ? offer : null) : listPrice,
       estimateLow: null,
       estimateHigh: null,
-      advancePercent: s.advancePercent,
+      advancePercent: project.readyMade ? 100 : s.advancePercent,
       deadline: dl.deadline,
       referredBy: ref?.referredBy ?? null,
       discount: ref?.discount ?? 0,
@@ -150,7 +153,11 @@ export async function placeOrder(_prev: FormState, fd: FormData): Promise<FormSt
           body: message,
           offer,
           accepted: instant,
-          reply: instant ? `Deal! ${inr(offer)} it is 🤝 Pay the advance below and we'll start cooking.` : undefined,
+          reply: instant
+            ? project.readyMade
+              ? `Deal! ${inr(offer)} it is 🤝 Pay below and your files unlock as soon as we confirm it.`
+              : `Deal! ${inr(offer)} it is 🤝 Pay the advance below and we'll start cooking.`
+            : undefined,
         }
       : message
         ? { body: message, offer: null }

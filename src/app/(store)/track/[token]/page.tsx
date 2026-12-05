@@ -36,6 +36,8 @@ import type { Message } from "@/lib/types";
 export const metadata: Metadata = { title: "Your order", robots: { index: false, follow: false } };
 
 const STEP_AT: Record<Status, number> = { requested: 0, quoted: 1, in_progress: 2, ready: 3, delivered: 5, cancelled: -1 };
+// A ready-made project skips the building: once it's paid, it unlocks.
+const READY_STEP_AT: Record<Status, number> = { requested: 0, quoted: 1, in_progress: 1, ready: 1, delivered: 3, cancelled: -1 };
 
 function AnswerButtons({ token, m }: { token: string; m: Message }) {
   return (
@@ -113,7 +115,8 @@ export default async function TrackOrder({
   const pp = s.paypalMe && payAmount > 0 ? { user: s.paypalMe, ...(await paypalAmount(payAmount)) } : null;
   const canPay = !!(s.upiId || pp || s.payLink || s.otherPay);
   const link = `${base}/track/${o.token}`;
-  const at = STEP_AT[o.status];
+  const ready = o.readyMade;
+  const at = (ready ? READY_STEP_AT : STEP_AT)[o.status];
   const custom = o.kind === "custom";
   const openOwnerOffer = [...messages].reverse().find((x) => x.offerStatus === "open" && x.sender === "owner");
   const myOpenOffer = [...messages].reverse().find((x) => x.offerStatus === "open" && x.sender === "student");
@@ -132,13 +135,19 @@ export default async function TrackOrder({
           : `Hey ${s.brandName}! Quick question about my order ${o.code} (“${o.title}”): `;
   const wa = s.whatsapp ? waLink(s.whatsapp, waText) : "";
 
-  const steps = [
-    { title: "price agreed 🤝", sub: o.price != null ? inr(m.price) : "haggling…" },
-    { title: "advance paid 💸", sub: m.advance ? inr(m.advance) : "" },
-    { title: "cooking 🧑‍🍳", sub: o.deadline ? `for ${dateIN(o.deadline)}` : "we'll keep you posted" },
-    { title: "demo time 👀", sub: "see it working" },
-    { title: "delivered 🎉", sub: "code, docs & slides" },
-  ];
+  const steps = ready
+    ? [
+        { title: "price agreed 🤝", sub: o.price != null ? inr(m.price) : "haggling…" },
+        { title: "paid 💸", sub: o.price != null ? `${inr(m.price)}, confirmed by us` : "" },
+        { title: "unlocked 🔓", sub: "code, docs, slides & demo" },
+      ]
+    : [
+        { title: "price agreed 🤝", sub: o.price != null ? inr(m.price) : "haggling…" },
+        { title: "advance paid 💸", sub: m.advance ? inr(m.advance) : "" },
+        { title: "cooking 🧑‍🍳", sub: o.deadline ? `for ${dateIN(o.deadline)}` : "we'll keep you posted" },
+        { title: "demo time 👀", sub: "see it working" },
+        { title: "delivered 🎉", sub: "code, docs & slides" },
+      ];
   const addons = o.details.addons ?? [];
 
   return (
@@ -157,7 +166,9 @@ export default async function TrackOrder({
               ? "We'll reply to your offer right here, usually within a few hours. This page updates by itself, no need to refresh."
               : custom
                 ? "We'll check out your idea and reply here with a price, usually within a few hours."
-                : `Pay the ${inr(m.advance)} advance below and we start cooking. Bookmark this page, it's your order's home (or find it later under Track).`}
+                : ready
+                  ? `Pay ${inr(m.dueNow || m.price)} below and your files unlock right here as soon as we confirm the payment. Bookmark this page, it's your order's home (or find it later under Track).`
+                  : `Pay the ${inr(m.advance)} advance below and we start cooking. Bookmark this page, it's your order's home (or find it later under Track).`}
           </p>
           <div className="row">
             {wa && (
@@ -187,7 +198,7 @@ export default async function TrackOrder({
             </span>
             <h1 style={{ fontSize: "clamp(22px, 4vw, 30px)" }}>{o.title}</h1>
           </div>
-          <StatusBadge status={o.status} student />
+          <StatusBadge status={o.status} student label={ready && o.status === "quoted" ? "pay to unlock 🔓" : undefined} />
         </div>
         {o.status === "cancelled" ? (
           <div className="notice">
@@ -231,6 +242,7 @@ export default async function TrackOrder({
               <Download size={18} aria-hidden /> download project files
             </a>
           </div>
+          <p className="tiny muted">This link is just for you, so please don&apos;t share it. Stuck setting it up? The README inside has the steps, or ping us below.</p>
         </section>
       )}
 
@@ -253,7 +265,7 @@ export default async function TrackOrder({
 
       {m.dueNow > 0 && (
         <section className="card card-pad stack">
-          <h2 className="card-title">{m.advancePaid ? "pay the rest 💸" : "pay to start 💸"}</h2>
+          <h2 className="card-title">{ready ? "pay to unlock 🔓" : m.advancePaid ? "pay the rest 💸" : "pay to start 💸"}</h2>
           {o.pending > 0 && (
             <div className="notice warn">
               <Hourglass size={18} aria-hidden /> We're checking a payment of {inr(o.pending)} you told us about.
