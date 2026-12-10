@@ -3,6 +3,58 @@
 import type { GalleryImage } from "./types";
 
 export const PREVIEWS: Record<string, GalleryImage[]> = {
+  "blockchain-certificate-verification": [
+    {
+      "src": "/previews/blockchain-certificate-verification/01.webp",
+      "thumb": "/previews/blockchain-certificate-verification/01-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "Anyone can check a certificate: scan its QR code, upload the PDF or type the ID"
+    },
+    {
+      "src": "/previews/blockchain-certificate-verification/02.webp",
+      "thumb": "/previews/blockchain-certificate-verification/02-sm.webp",
+      "w": 1600,
+      "h": 1875,
+      "caption": "An edited copy caught: the changed CGPA is boxed beside the original"
+    },
+    {
+      "src": "/previews/blockchain-certificate-verification/03.webp",
+      "thumb": "/previews/blockchain-certificate-verification/03-sm.webp",
+      "w": 1600,
+      "h": 1131,
+      "caption": "Every certificate carries a QR code that leads to its record on the blockchain"
+    },
+    {
+      "src": "/previews/blockchain-certificate-verification/04.webp",
+      "thumb": "/previews/blockchain-certificate-verification/04-sm.webp",
+      "w": 1600,
+      "h": 1475,
+      "caption": "A revoked certificate shows the date and the college's reason"
+    },
+    {
+      "src": "/previews/blockchain-certificate-verification/05.webp",
+      "thumb": "/previews/blockchain-certificate-verification/05-sm.webp",
+      "w": 983,
+      "h": 2000,
+      "fit": "contain",
+      "caption": "Scan the QR code with any phone camera"
+    },
+    {
+      "src": "/previews/blockchain-certificate-verification/06.webp",
+      "thumb": "/previews/blockchain-certificate-verification/06-sm.webp",
+      "w": 1600,
+      "h": 1238,
+      "caption": "The certificate office: issue a certificate with a live preview"
+    },
+    {
+      "src": "/previews/blockchain-certificate-verification/07.webp",
+      "thumb": "/previews/blockchain-certificate-verification/07-sm.webp",
+      "w": 1600,
+      "h": 1250,
+      "caption": "Bulk issue a whole class from a CSV list: 50 certificates per transaction"
+    }
+  ],
   "chess-engine-minimax-web": [
     {
       "src": "/previews/chess-engine-minimax-web/01.webp",

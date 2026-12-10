@@ -12,6 +12,15 @@ import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const GALLERIES = {
+  "blockchain-certificate-verification": [
+    ["01-check-a-certificate.png", "Anyone can check a certificate: scan its QR code, upload the PDF or type the ID"],
+    ["03-edited-copy-caught.png", "An edited copy caught: the changed CGPA is boxed beside the original"],
+    ["06-the-certificate.png", "Every certificate carries a QR code that leads to its record on the blockchain"],
+    ["04-revoked.png", "A revoked certificate shows the date and the college's reason"],
+    ["07-phone-scanned-qr.png", "Scan the QR code with any phone camera"],
+    ["11-issue-a-certificate.png", "The certificate office: issue a certificate with a live preview"],
+    ["15-bulk-issued.png", "Bulk issue a whole class from a CSV list: 50 certificates per transaction"],
+  ],
   "chess-engine-minimax-web": [
     ["02-engine-thinking.png", "The engine thinking at Master level: its score, search depth and best line"],
     ["03-hint.png", "Ask for a hint and the engine draws its best move as an arrow"],
