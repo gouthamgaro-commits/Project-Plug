@@ -496,6 +496,65 @@ export const PREVIEWS: Record<string, GalleryImage[]> = {
       "caption": "Export the board as a PNG"
     }
   ],
+  "saas-starter-auth-subscriptions": [
+    {
+      "src": "/previews/saas-starter-auth-subscriptions/01.webp",
+      "thumb": "/previews/saas-starter-auth-subscriptions/01-sm.webp",
+      "w": 1600,
+      "h": 1531,
+      "caption": "Tasklane, a project board for small teams: sign up, make a team and invite people"
+    },
+    {
+      "src": "/previews/saas-starter-auth-subscriptions/02.webp",
+      "thumb": "/previews/saas-starter-auth-subscriptions/02-sm.webp",
+      "w": 1600,
+      "h": 1268,
+      "caption": "Each project is a board: add tasks with an assignee and a due date, then move them along to Done"
+    },
+    {
+      "src": "/previews/saas-starter-auth-subscriptions/03.webp",
+      "thumb": "/previews/saas-starter-auth-subscriptions/03-sm.webp",
+      "w": 1600,
+      "h": 1413,
+      "caption": "Three plans, paid monthly or yearly (two months free): Free, Pro and Business"
+    },
+    {
+      "src": "/previews/saas-starter-auth-subscriptions/04.webp",
+      "thumb": "/previews/saas-starter-auth-subscriptions/04-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "Upgrading to Pro: a built-in payment sandbox with test cards, or Stripe in test mode"
+    },
+    {
+      "src": "/previews/saas-starter-auth-subscriptions/05.webp",
+      "thumb": "/previews/saas-starter-auth-subscriptions/05-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "Plan limits at work: the Free plan's 3 projects are used up, so it asks to upgrade"
+    },
+    {
+      "src": "/previews/saas-starter-auth-subscriptions/06.webp",
+      "thumb": "/previews/saas-starter-auth-subscriptions/06-sm.webp",
+      "w": 1600,
+      "h": 1294,
+      "caption": "Invite people by email and choose their role: owner, admin or member"
+    },
+    {
+      "src": "/previews/saas-starter-auth-subscriptions/07.webp",
+      "thumb": "/previews/saas-starter-auth-subscriptions/07-sm.webp",
+      "w": 1600,
+      "h": 1245,
+      "caption": "The site admin's dashboard: monthly revenue, sign-ups, teams by plan and the latest payments"
+    },
+    {
+      "src": "/previews/saas-starter-auth-subscriptions/08.webp",
+      "thumb": "/previews/saas-starter-auth-subscriptions/08-sm.webp",
+      "w": 983,
+      "h": 2000,
+      "fit": "contain",
+      "caption": "Made for phones too: the same board on a small screen"
+    }
+  ],
   "sales-analytics-dashboard-streamlit": [
     {
       "src": "/previews/sales-analytics-dashboard-streamlit/01.webp",

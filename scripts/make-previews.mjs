@@ -100,6 +100,16 @@ const GALLERIES = {
     ["08-your-boards.png", "All your boards, with thumbnails"],
     ["10-exported.png", "Export the board as a PNG"],
   ],
+  "saas-starter-auth-subscriptions": [
+    ["01-home.png", "Tasklane, a project board for small teams: sign up, make a team and invite people"],
+    ["17-project-board.png", "Each project is a board: add tasks with an assignee and a due date, then move them along to Done"],
+    ["02-pricing.png", "Three plans, paid monthly or yearly (two months free): Free, Pro and Business"],
+    ["11-checkout.png", "Upgrading to Pro: a built-in payment sandbox with test cards, or Stripe in test mode"],
+    ["08-free-plan-limit.png", "Plan limits at work: the Free plan's 3 projects are used up, so it asks to upgrade"],
+    ["18-members.png", "Invite people by email and choose their role: owner, admin or member"],
+    ["24-admin-overview.png", "The site admin's dashboard: monthly revenue, sign-ups, teams by plan and the latest payments"],
+    ["28-phone-board.png", "Made for phones too: the same board on a small screen"],
+  ],
   "sales-analytics-dashboard-streamlit": [
     ["01-overview.png", "Overview: revenue, orders and customers at a glance"],
     ["02-overview-insights.png", "Revenue by month, region and category, with automatic insights"],

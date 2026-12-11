@@ -1076,6 +1076,8 @@ export const SEED_PROJECTS: SeedProject[] = [
   // ── Coding projects for every stack (CS students, bootcamps, self-taught devs) ─────────
   {
     slug: "saas-starter-auth-subscriptions",
+    ready: true,
+    demoUrl: "/demos/saas-starter-auth-subscriptions.mp4",
     title: "SaaS Starter with Auth, Teams & Subscriptions",
     summary: "A launch-ready SaaS app: sign-up, teams, monthly plans and an admin dashboard.",
     description:

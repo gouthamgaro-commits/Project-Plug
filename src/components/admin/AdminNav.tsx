@@ -1,5 +1,5 @@
 "use client";
-import { FolderKanban, Gauge, Gift, ListOrdered, Settings, Star } from "lucide-react";
+import { FolderKanban, FolderOpen, Gauge, Gift, ListOrdered, Settings, Star } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -9,6 +9,7 @@ export default function AdminNav({ attention, reviews = 0, rewards = 0 }: { atte
     { href: "/admin", label: "Dashboard", icon: Gauge, exact: true },
     { href: "/admin/orders", label: "Orders", icon: ListOrdered, badge: attention },
     { href: "/admin/projects", label: "Projects", icon: FolderKanban },
+    { href: "/admin/library", label: "Files", icon: FolderOpen },
     { href: "/admin/reviews", label: "Reviews", icon: Star, badge: reviews },
     { href: "/admin/referrals", label: "Referrals", icon: Gift, badge: rewards },
     { href: "/admin/settings", label: "Settings & prices", icon: Settings },

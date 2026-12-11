@@ -1,4 +1,4 @@
-import { Check, Download, Gift, HandCoins, Hourglass, Info, MessageCircle, MessagesSquare, Star, X } from "lucide-react";
+import { Check, Download, FileText, Gift, HandCoins, Hourglass, Info, MessageCircle, MessagesSquare, Star, X } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,6 +9,7 @@ import CopyButton from "@/components/CopyButton";
 import { WhatsAppIcon } from "@/components/Icons";
 import { RememberOrder } from "@/components/LocalOrders";
 import PayPanel from "@/components/PayPanel";
+import { DocGrid } from "@/components/ProjectFiles";
 import ReviewForm from "@/components/ReviewForm";
 import ScrollTop from "@/components/ScrollTop";
 import SquadPanel from "@/components/SquadPanel";
@@ -27,6 +28,7 @@ import {
 } from "@/lib/data";
 import { approx, dateIN, dateTimeIN, inr } from "@/lib/format";
 import { getFx, paypalAmount } from "@/lib/fx";
+import { docLinks } from "@/lib/library";
 import { waLink } from "@/lib/links";
 import { money, seatMoney } from "@/lib/money";
 import { minOffer } from "@/lib/pricing";
@@ -116,6 +118,8 @@ export default async function TrackOrder({
   const canPay = !!(s.upiId || pp || s.payLink || s.otherPay);
   const link = `${base}/track/${o.token}`;
   const ready = o.readyMade;
+  // A delivered ready-made project's PDFs sit next to its zip on the downloads site: only shown once the zip is.
+  const docs = o.status === "delivered" && o.deliveryLink && o.projectSlug ? docLinks(o.deliveryLink, o.projectSlug) : [];
   const at = (ready ? READY_STEP_AT : STEP_AT)[o.status];
   const custom = o.kind === "custom";
   const openOwnerOffer = [...messages].reverse().find((x) => x.offerStatus === "open" && x.sender === "owner");
@@ -243,6 +247,18 @@ export default async function TrackOrder({
             </a>
           </div>
           <p className="tiny muted">This link is just for you, so please don&apos;t share it. Stuck setting it up? The README inside has the steps, or ping us below.</p>
+        </section>
+      )}
+
+      {docs.length > 0 && (
+        <section className="card card-pad stack" aria-labelledby="docs-title">
+          <div className="stack-xs">
+            <h2 className="card-title" id="docs-title">
+              <FileText size={20} aria-hidden /> your documents (PDF) 📄
+            </h2>
+            <p className="small muted">Read them on your phone, print them or send them. Word and PowerPoint copies you can edit are in the zip&apos;s docs folder.</p>
+          </div>
+          <DocGrid docs={docs} />
         </section>
       )}
 
