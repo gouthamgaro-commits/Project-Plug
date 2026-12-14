@@ -36,6 +36,16 @@ const GALLERIES = {
     ["03-settings.png", "Settings: block list, focus schedules, Pomodoro timer and daily goal"],
     ["06-dark-popup.png", "The popup in dark mode"],
   ],
+  "credit-card-fraud-detection": [
+    ["01-check-a-payment.png", "Check any payment: the model flags it and shows which inputs pushed it towards fraud"],
+    ["06-choose-the-threshold.png", "Move the alert threshold and watch frauds caught, false alarms, precision and cost change"],
+    ["05-compare-models.png", "Nine models compared on unseen payments: three classifiers, each with no balancing, SMOTE or class weights"],
+    ["02-missed-fraud.png", "Honest about its limits: a fraud the model misses, and why it looked normal"],
+    ["04-score-a-file.png", "Score a whole CSV file of payments and download the results"],
+    ["07-about-the-data.png", "About the data: fraud is rare (0.17%), often tiny, and far more common at night"],
+    ["09-command-line.png", "The command line: describe the data, score a file and run the 139 tests"],
+    ["08-phone.png", "Works on a phone too"],
+  ],
   "distributed-key-value-store-raft": [
     ["01-lab-dashboard.png", "The lab dashboard: three Raft nodes, the leader in amber, a live workload"],
     ["02-leader-killed.png", "Kill the leader and watch the others elect a new one"],

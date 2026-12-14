@@ -139,6 +139,65 @@ export const PREVIEWS: Record<string, GalleryImage[]> = {
       "caption": "The popup in dark mode"
     }
   ],
+  "credit-card-fraud-detection": [
+    {
+      "src": "/previews/credit-card-fraud-detection/01.webp",
+      "thumb": "/previews/credit-card-fraud-detection/01-sm.webp",
+      "w": 1600,
+      "h": 1314,
+      "caption": "Check any payment: the model flags it and shows which inputs pushed it towards fraud"
+    },
+    {
+      "src": "/previews/credit-card-fraud-detection/02.webp",
+      "thumb": "/previews/credit-card-fraud-detection/02-sm.webp",
+      "w": 1600,
+      "h": 1143,
+      "caption": "Move the alert threshold and watch frauds caught, false alarms, precision and cost change"
+    },
+    {
+      "src": "/previews/credit-card-fraud-detection/03.webp",
+      "thumb": "/previews/credit-card-fraud-detection/03-sm.webp",
+      "w": 1600,
+      "h": 1496,
+      "caption": "Nine models compared on unseen payments: three classifiers, each with no balancing, SMOTE or class weights"
+    },
+    {
+      "src": "/previews/credit-card-fraud-detection/04.webp",
+      "thumb": "/previews/credit-card-fraud-detection/04-sm.webp",
+      "w": 1600,
+      "h": 1314,
+      "caption": "Honest about its limits: a fraud the model misses, and why it looked normal"
+    },
+    {
+      "src": "/previews/credit-card-fraud-detection/05.webp",
+      "thumb": "/previews/credit-card-fraud-detection/05-sm.webp",
+      "w": 1600,
+      "h": 1263,
+      "caption": "Score a whole CSV file of payments and download the results"
+    },
+    {
+      "src": "/previews/credit-card-fraud-detection/06.webp",
+      "thumb": "/previews/credit-card-fraud-detection/06-sm.webp",
+      "w": 1600,
+      "h": 1184,
+      "caption": "About the data: fraud is rare (0.17%), often tiny, and far more common at night"
+    },
+    {
+      "src": "/previews/credit-card-fraud-detection/07.webp",
+      "thumb": "/previews/credit-card-fraud-detection/07-sm.webp",
+      "w": 1600,
+      "h": 653,
+      "fit": "contain",
+      "caption": "The command line: describe the data, score a file and run the 139 tests"
+    },
+    {
+      "src": "/previews/credit-card-fraud-detection/08.webp",
+      "thumb": "/previews/credit-card-fraud-detection/08-sm.webp",
+      "w": 1600,
+      "h": 1644,
+      "caption": "Works on a phone too"
+    }
+  ],
   "distributed-key-value-store-raft": [
     {
       "src": "/previews/distributed-key-value-store-raft/01.webp",

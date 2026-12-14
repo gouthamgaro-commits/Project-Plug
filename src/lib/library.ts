@@ -170,6 +170,13 @@ export const RUN_GUIDES: Record<string, RunGuide> = {
     open: "Open report.html in a browser: every finding on the practice site, explained, with the fix.",
     cloud: true,
   },
+  "credit-card-fraud-detection": {
+    needs: "Python 3.11 or newer (3.10 works too)",
+    commands: [...VENV, "streamlit run app.py"],
+    windows: [...VENV_WINDOWS, "streamlit run app.py"],
+    open: "The app opens by itself at http://localhost:8501, with the trained model and a sample of real payments loaded. The full 150 MB dataset is only needed to retrain: python -m fraud download.",
+    cloud: true,
+  },
   "sentiment-analysis-nlp": {
     needs: "Python 3.10 or newer",
     commands: [...VENV, "uvicorn sentiment.api:app --reload"],

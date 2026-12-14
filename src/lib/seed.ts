@@ -383,6 +383,8 @@ export const SEED_PROJECTS: SeedProject[] = [
   },
   {
     slug: "credit-card-fraud-detection",
+    ready: true,
+    demoUrl: "/demos/credit-card-fraud-detection.mp4",
     title: "Credit Card Fraud Detection",
     summary: "Finds fraudulent transactions in a highly imbalanced dataset.",
     description:
@@ -399,7 +401,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     level: "mini",
     difficulty: 2,
     price: 15000,
-    tech: ["Python", "Pandas", "scikit-learn", "imbalanced-learn", "Streamlit"],
+    tech: ["Python", "Pandas", "scikit-learn", "imbalanced-learn", "XGBoost", "Streamlit"],
     includes: SOFTWARE,
     days: 5,
   },
