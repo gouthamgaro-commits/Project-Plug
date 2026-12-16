@@ -62,6 +62,16 @@ const GALLERIES = {
     ["07-trees-heap-extract.png", "A min-heap shown as a tree and as an array"],
     ["08-dark-theme.png", "Merge sort in the dark theme"],
   ],
+  "ecommerce-product-recommendations": [
+    ["01-home.png", "Motif, a complete online shop: a new collection, what's popular right now and new arrivals"],
+    ["03-product.png", "A product page: Often bought together (all added to the cart in one click) and You may also like"],
+    ["14-home-for-you.png", "A returning customer gets Recommended for you, each suggestion with its reason"],
+    ["09-3d-secure.png", "Test payments with test cards: this one asks the bank to confirm (3-D Secure), like a real card"],
+    ["16-staff-dashboard.png", "The staff dashboard: revenue per day, orders to pack and ship, best sellers and low stock"],
+    ["21-staff-recommender.png", "The recommender page: why each product and shopper gets their suggestions, and retraining in one click"],
+    ["22-staff-evaluation.png", "Measured honestly: the hybrid recommender against seven other methods on the last 20 days"],
+    ["24-phone-home.png", "Made for phones too"],
+  ],
   "hostel-management-system": [
     ["02-dashboard.png", "The warden's dashboard: beds, students, fees due, complaints and visitors"],
     ["03-rooms.png", "Rooms with live bed occupancy"],

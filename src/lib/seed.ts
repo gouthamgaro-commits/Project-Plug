@@ -178,6 +178,8 @@ export const SEED_PROJECTS: SeedProject[] = [
   },
   {
     slug: "ecommerce-product-recommendations",
+    ready: true,
+    demoUrl: "/demos/ecommerce-product-recommendations.mp4",
     title: "E-commerce Website with Product Recommendations",
     summary: "A complete online store that suggests products from what users browse and buy.",
     description:
@@ -194,7 +196,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     level: "major",
     difficulty: 2,
     price: 16000,
-    tech: ["Django", "PostgreSQL", "scikit-learn", "Bootstrap"],
+    tech: ["Django", "PostgreSQL", "scikit-learn", "Bootstrap", "Stripe (test mode)"],
     includes: SOFTWARE,
     days: 8,
   },

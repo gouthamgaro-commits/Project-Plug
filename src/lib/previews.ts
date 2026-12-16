@@ -286,6 +286,66 @@ export const PREVIEWS: Record<string, GalleryImage[]> = {
       "caption": "Merge sort in the dark theme"
     }
   ],
+  "ecommerce-product-recommendations": [
+    {
+      "src": "/previews/ecommerce-product-recommendations/01.webp",
+      "thumb": "/previews/ecommerce-product-recommendations/01-sm.webp",
+      "w": 1506,
+      "h": 2000,
+      "caption": "Motif, a complete online shop: a new collection, what's popular right now and new arrivals"
+    },
+    {
+      "src": "/previews/ecommerce-product-recommendations/02.webp",
+      "thumb": "/previews/ecommerce-product-recommendations/02-sm.webp",
+      "w": 1600,
+      "h": 1991,
+      "caption": "A product page: Often bought together (all added to the cart in one click) and You may also like"
+    },
+    {
+      "src": "/previews/ecommerce-product-recommendations/03.webp",
+      "thumb": "/previews/ecommerce-product-recommendations/03-sm.webp",
+      "w": 1506,
+      "h": 2000,
+      "caption": "A returning customer gets Recommended for you, each suggestion with its reason"
+    },
+    {
+      "src": "/previews/ecommerce-product-recommendations/04.webp",
+      "thumb": "/previews/ecommerce-product-recommendations/04-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "Test payments with test cards: this one asks the bank to confirm (3-D Secure), like a real card"
+    },
+    {
+      "src": "/previews/ecommerce-product-recommendations/05.webp",
+      "thumb": "/previews/ecommerce-product-recommendations/05-sm.webp",
+      "w": 1600,
+      "h": 1515,
+      "caption": "The staff dashboard: revenue per day, orders to pack and ship, best sellers and low stock"
+    },
+    {
+      "src": "/previews/ecommerce-product-recommendations/06.webp",
+      "thumb": "/previews/ecommerce-product-recommendations/06-sm.webp",
+      "w": 1506,
+      "h": 2000,
+      "caption": "The recommender page: why each product and shopper gets their suggestions, and retraining in one click"
+    },
+    {
+      "src": "/previews/ecommerce-product-recommendations/07.webp",
+      "thumb": "/previews/ecommerce-product-recommendations/07-sm.webp",
+      "w": 1600,
+      "h": 690,
+      "fit": "contain",
+      "caption": "Measured honestly: the hybrid recommender against seven other methods on the last 20 days"
+    },
+    {
+      "src": "/previews/ecommerce-product-recommendations/08.webp",
+      "thumb": "/previews/ecommerce-product-recommendations/08-sm.webp",
+      "w": 1170,
+      "h": 1992,
+      "fit": "contain",
+      "caption": "Made for phones too"
+    }
+  ],
   "hostel-management-system": [
     {
       "src": "/previews/hostel-management-system/01.webp",

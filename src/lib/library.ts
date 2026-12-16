@@ -170,6 +170,24 @@ export const RUN_GUIDES: Record<string, RunGuide> = {
     open: "Open report.html in a browser: every finding on the practice site, explained, with the fix.",
     cloud: true,
   },
+  "ecommerce-product-recommendations": {
+    needs: "Python 3.12 or newer (PostgreSQL is optional: it runs on SQLite with no setup)",
+    commands: [
+      ...VENV,
+      "python manage.py migrate",
+      "python manage.py seed_demo",
+      "python manage.py runserver",
+    ],
+    windows: [
+      ...VENV_WINDOWS,
+      "python manage.py migrate",
+      "python manage.py seed_demo",
+      "python manage.py runserver",
+    ],
+    open: "Open http://127.0.0.1:8000 for the shop and http://127.0.0.1:8000/staff/ for the staff pages. Pay with the test card 4242 4242 4242 4242, any future date and any CVC.",
+    signIn: "Staff: staff@motif.example / motif-staff · Customer: asha@motif.example / motif-shopper",
+    cloud: true,
+  },
   "credit-card-fraud-detection": {
     needs: "Python 3.11 or newer (3.10 works too)",
     commands: [...VENV, "streamlit run app.py"],
