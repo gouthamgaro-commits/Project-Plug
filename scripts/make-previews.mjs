@@ -46,6 +46,18 @@ const GALLERIES = {
     ["09-command-line.png", "The command line: describe the data, score a file and run the 139 tests"],
     ["08-phone.png", "Works on a phone too"],
   ],
+  "dao-voting-dapp": [
+    ["01-proposals.png", "Sabha, a club run as a DAO: members vote with tokens, and only a passed vote can spend its money or change its rules"],
+    ["02-proposal-open.png", "An open proposal: the votes so far, the quorum, and whether it would pass if voting closed now"],
+    ["10-voting.png", "Vote For, Against or Abstain with the voting power you held when voting opened, and add a public reason"],
+    ["12-new-proposal.png", "Write a proposal: why, and the actions it will carry out if it passes, with a preview before you send it"],
+    ["15-queued.png", "A passed proposal waits a day in the timelock; after that anyone can carry it out"],
+    ["05-members.png", "The members: tokens, voting power, delegates, proposals made and votes cast"],
+    ["17-delegation.png", "Lend your votes to another member and keep your tokens; take them back any time"],
+    ["06-treasury.png", "The treasury: money in and out, each payment linked to the proposal that made it"],
+    ["07-results.png", "Results: every vote's turnout against the quorum, worked out from the blockchain with no server or database"],
+    ["20-phone-proposals.png", "Made for phones too"],
+  ],
   "distributed-key-value-store-raft": [
     ["01-lab-dashboard.png", "The lab dashboard: three Raft nodes, the leader in amber, a live workload"],
     ["02-leader-killed.png", "Kill the leader and watch the others elect a new one"],

@@ -198,6 +198,79 @@ export const PREVIEWS: Record<string, GalleryImage[]> = {
       "caption": "Works on a phone too"
     }
   ],
+  "dao-voting-dapp": [
+    {
+      "src": "/previews/dao-voting-dapp/01.webp",
+      "thumb": "/previews/dao-voting-dapp/01-sm.webp",
+      "w": 1506,
+      "h": 2000,
+      "caption": "Sabha, a club run as a DAO: members vote with tokens, and only a passed vote can spend its money or change its rules"
+    },
+    {
+      "src": "/previews/dao-voting-dapp/02.webp",
+      "thumb": "/previews/dao-voting-dapp/02-sm.webp",
+      "w": 1600,
+      "h": 1708,
+      "caption": "An open proposal: the votes so far, the quorum, and whether it would pass if voting closed now"
+    },
+    {
+      "src": "/previews/dao-voting-dapp/03.webp",
+      "thumb": "/previews/dao-voting-dapp/03-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "Vote For, Against or Abstain with the voting power you held when voting opened, and add a public reason"
+    },
+    {
+      "src": "/previews/dao-voting-dapp/04.webp",
+      "thumb": "/previews/dao-voting-dapp/04-sm.webp",
+      "w": 1600,
+      "h": 1461,
+      "caption": "Write a proposal: why, and the actions it will carry out if it passes, with a preview before you send it"
+    },
+    {
+      "src": "/previews/dao-voting-dapp/05.webp",
+      "thumb": "/previews/dao-voting-dapp/05-sm.webp",
+      "w": 1600,
+      "h": 1616,
+      "caption": "A passed proposal waits a day in the timelock; after that anyone can carry it out"
+    },
+    {
+      "src": "/previews/dao-voting-dapp/06.webp",
+      "thumb": "/previews/dao-voting-dapp/06-sm.webp",
+      "w": 1600,
+      "h": 1278,
+      "caption": "The members: tokens, voting power, delegates, proposals made and votes cast"
+    },
+    {
+      "src": "/previews/dao-voting-dapp/07.webp",
+      "thumb": "/previews/dao-voting-dapp/07-sm.webp",
+      "w": 1600,
+      "h": 1515,
+      "caption": "Lend your votes to another member and keep your tokens; take them back any time"
+    },
+    {
+      "src": "/previews/dao-voting-dapp/08.webp",
+      "thumb": "/previews/dao-voting-dapp/08-sm.webp",
+      "w": 1506,
+      "h": 2000,
+      "caption": "The treasury: money in and out, each payment linked to the proposal that made it"
+    },
+    {
+      "src": "/previews/dao-voting-dapp/09.webp",
+      "thumb": "/previews/dao-voting-dapp/09-sm.webp",
+      "w": 1600,
+      "h": 1959,
+      "caption": "Results: every vote's turnout against the quorum, worked out from the blockchain with no server or database"
+    },
+    {
+      "src": "/previews/dao-voting-dapp/10.webp",
+      "thumb": "/previews/dao-voting-dapp/10-sm.webp",
+      "w": 983,
+      "h": 2000,
+      "fit": "contain",
+      "caption": "Made for phones too"
+    }
+  ],
   "distributed-key-value-store-raft": [
     {
       "src": "/previews/distributed-key-value-store-raft/01.webp",

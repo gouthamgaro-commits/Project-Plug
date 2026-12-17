@@ -1378,6 +1378,8 @@ export const SEED_PROJECTS: SeedProject[] = [
   },
   {
     slug: "dao-voting-dapp",
+    ready: true,
+    demoUrl: "/demos/dao-voting-dapp.mp4",
     title: "DAO Voting dApp",
     summary: "Token-based voting for a community: create proposals, vote and execute on-chain.",
     description:
@@ -1388,7 +1390,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     level: "mini",
     difficulty: 2,
     price: 18000,
-    tech: ["Solidity", "OpenZeppelin", "React", "wagmi"],
+    tech: ["Solidity", "OpenZeppelin", "Hardhat", "React", "wagmi"],
     includes: SOFTWARE,
     days: 8,
   },

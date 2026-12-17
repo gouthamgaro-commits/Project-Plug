@@ -222,6 +222,13 @@ export const RUN_GUIDES: Record<string, RunGuide> = {
     signIn: "Demo accounts, under Connect: New visitor · artists Meera Iyer, Arjun Rao and Tara Menon · collectors Kabir Shah and Ananya Gupta · Marketplace operator",
     cloud: false,
   },
+  "dao-voting-dapp": {
+    needs: "Node.js 22.18 or newer (the test blockchain comes with it and runs offline)",
+    commands: ["npm install", "npm run demo"],
+    open: "Open http://localhost:5173, click Sign in and pick a demo member (no wallet needed). As Sneha Kulkarni, break the tie on proposal #9; as Rahul Verma, make a new proposal. The demo clock under the menu moves time on by an hour, a day or three days to open and close votes: press +1 day and the keeper carries out proposal #8. Everything starts fresh each time the demo starts.",
+    signIn: "Demo members, under Sign in: Priya Nair · Rahul Verma · Sneha Kulkarni · Imran Sheikh · Kavya Reddy · Dev Malhotra · Anjali Menon · Farhan Qureshi · New visitor (no tokens yet)",
+    cloud: false,
+  },
   "saas-starter-auth-subscriptions": {
     needs: "Node.js 20.9 or newer, and PostgreSQL 16 (Docker Desktop starts one with a single command)",
     commands: [
