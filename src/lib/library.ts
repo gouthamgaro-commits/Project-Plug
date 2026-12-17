@@ -215,6 +215,13 @@ export const RUN_GUIDES: Record<string, RunGuide> = {
     open: "Open http://localhost:5173 (where anyone checks a certificate) and http://localhost:5173/admin (the certificate office: pick a demo account). Certificates to try are in the demo-files folder.",
     cloud: false,
   },
+  "nft-marketplace-smart-contracts": {
+    needs: "Node.js 22.18 or newer (the test blockchain and the IPFS node come with it and run offline)",
+    commands: ["npm install", "npm run demo"],
+    open: "Open http://localhost:3000, click Connect and pick a demo account (no wallet needed). As the New visitor, buy Juice counter and list it for more; under Create, start a collection and mint a piece. Everything starts fresh each time the demo starts.",
+    signIn: "Demo accounts, under Connect: New visitor · artists Meera Iyer, Arjun Rao and Tara Menon · collectors Kabir Shah and Ananya Gupta · Marketplace operator",
+    cloud: false,
+  },
   "saas-starter-auth-subscriptions": {
     needs: "Node.js 20.9 or newer, and PostgreSQL 16 (Docker Desktop starts one with a single command)",
     commands: [

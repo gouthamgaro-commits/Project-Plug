@@ -525,6 +525,72 @@ export const PREVIEWS: Record<string, GalleryImage[]> = {
       "caption": "The command line: predict, and a summary of the network"
     }
   ],
+  "nft-marketplace-smart-contracts": [
+    {
+      "src": "/previews/nft-marketplace-smart-contracts/01.webp",
+      "thumb": "/previews/nft-marketplace-smart-contracts/01-sm.webp",
+      "w": 1506,
+      "h": 2000,
+      "caption": "Chitra, an NFT art marketplace: artists sell their work and earn a royalty every time it's resold"
+    },
+    {
+      "src": "/previews/nft-marketplace-smart-contracts/02.webp",
+      "thumb": "/previews/nft-marketplace-smart-contracts/02-sm.webp",
+      "w": 1600,
+      "h": 1896,
+      "caption": "Every listing shows where the money goes: the seller's share, the artist's royalty and the marketplace fee"
+    },
+    {
+      "src": "/previews/nft-marketplace-smart-contracts/03.webp",
+      "thumb": "/previews/nft-marketplace-smart-contracts/03-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "Buying takes one transaction: the listing is checked, paid for, and the NFT is yours"
+    },
+    {
+      "src": "/previews/nft-marketplace-smart-contracts/04.webp",
+      "thumb": "/previews/nft-marketplace-smart-contracts/04-sm.webp",
+      "w": 1599,
+      "h": 2000,
+      "caption": "Resell what you own: the artist's royalty and the fee are worked out as you type the price"
+    },
+    {
+      "src": "/previews/nft-marketplace-smart-contracts/05.webp",
+      "thumb": "/previews/nft-marketplace-smart-contracts/05-sm.webp",
+      "w": 1600,
+      "h": 1593,
+      "caption": "Start a collection: your own NFT contract, with a royalty you choose that's fixed for good"
+    },
+    {
+      "src": "/previews/nft-marketplace-smart-contracts/06.webp",
+      "thumb": "/previews/nft-marketplace-smart-contracts/06-sm.webp",
+      "w": 1600,
+      "h": 1583,
+      "caption": "Mint a piece with its picture, story and traits, and put it up for sale in the same step"
+    },
+    {
+      "src": "/previews/nft-marketplace-smart-contracts/07.webp",
+      "thumb": "/previews/nft-marketplace-smart-contracts/07-sm.webp",
+      "w": 1600,
+      "h": 1688,
+      "caption": "Artist profiles: what they own, created and sold, and the royalties they've earned"
+    },
+    {
+      "src": "/previews/nft-marketplace-smart-contracts/08.webp",
+      "thumb": "/previews/nft-marketplace-smart-contracts/08-sm.webp",
+      "w": 1506,
+      "h": 2000,
+      "caption": "Every mint, listing, sale and transfer, read straight from the blockchain"
+    },
+    {
+      "src": "/previews/nft-marketplace-smart-contracts/09.webp",
+      "thumb": "/previews/nft-marketplace-smart-contracts/09-sm.webp",
+      "w": 983,
+      "h": 2000,
+      "fit": "contain",
+      "caption": "Made for phones too"
+    }
+  ],
   "password-manager-zero-knowledge": [
     {
       "src": "/previews/password-manager-zero-knowledge/01.webp",

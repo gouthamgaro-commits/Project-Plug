@@ -1360,6 +1360,8 @@ export const SEED_PROJECTS: SeedProject[] = [
   },
   {
     slug: "nft-marketplace-smart-contracts",
+    ready: true,
+    demoUrl: "/demos/nft-marketplace-smart-contracts.mp4",
     title: "NFT Marketplace with Smart Contracts",
     summary: "Mint, list, buy and sell NFTs with a wallet, on a free test network.",
     description:
@@ -1370,7 +1372,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     level: "major",
     difficulty: 3,
     price: 27000,
-    tech: ["Solidity", "Hardhat", "Next.js", "ethers.js", "IPFS"],
+    tech: ["Solidity", "OpenZeppelin", "Hardhat", "Next.js", "ethers.js", "IPFS"],
     includes: SOFTWARE,
     days: 12,
   },

@@ -104,6 +104,17 @@ const GALLERIES = {
     ["05-dark-mode.png", "Dark mode, with the feature maps open"],
     ["07-cli.png", "The command line: predict, and a summary of the network"],
   ],
+  "nft-marketplace-smart-contracts": [
+    ["01-home.png", "Chitra, an NFT art marketplace: artists sell their work and earn a royalty every time it's resold"],
+    ["05-nft-for-sale.png", "Every listing shows where the money goes: the seller's share, the artist's royalty and the marketplace fee"],
+    ["10-buying.png", "Buying takes one transaction: the listing is checked, paid for, and the NFT is yours"],
+    ["11-sell-it.png", "Resell what you own: the artist's royalty and the fee are worked out as you type the price"],
+    ["14-new-collection.png", "Start a collection: your own NFT contract, with a royalty you choose that's fixed for good"],
+    ["16-mint.png", "Mint a piece with its picture, story and traits, and put it up for sale in the same step"],
+    ["07-artist-profile.png", "Artist profiles: what they own, created and sold, and the royalties they've earned"],
+    ["06-activity.png", "Every mint, listing, sale and transfer, read straight from the blockchain"],
+    ["23-phone-home.png", "Made for phones too"],
+  ],
   "password-manager-zero-knowledge": [
     ["03-vault.png", "The vault: every login is encrypted on your device"],
     ["07-health.png", "Vault health: breached, weak, reused and old passwords"],
