@@ -1240,6 +1240,8 @@ export const SEED_PROJECTS: SeedProject[] = [
   },
   {
     slug: "multiplayer-quiz-battle-game",
+    ready: true,
+    demoUrl: "/demos/multiplayer-quiz-battle-game.mp4",
     title: "Multiplayer Quiz Battle Game",
     summary: "Live 1v1 and room-based quiz battles with matchmaking and leaderboards.",
     description:

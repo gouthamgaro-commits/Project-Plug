@@ -229,6 +229,13 @@ export const RUN_GUIDES: Record<string, RunGuide> = {
     signIn: "Demo members, under Sign in: Priya Nair · Rahul Verma · Sneha Kulkarni · Imran Sheikh · Kavya Reddy · Dev Malhotra · Anjali Menon · Farhan Qureshi · New visitor (no tokens yet)",
     cloud: false,
   },
+  "multiplayer-quiz-battle-game": {
+    needs: "Node.js 22.18 or newer (the database runs inside the game: nothing else to install)",
+    commands: ["npm install", "npm run demo"],
+    open: "Open http://localhost:3000 and make a player. To play against yourself, open the game in a second window (or a private window), press Create a room in one and join with its code in the other; or press Find a match, then Play a bot instead. The admin panel is at http://localhost:3000/admin. Everything starts fresh each time the demo starts.",
+    signIn: "Admin panel password: prashna-demo",
+    cloud: false,
+  },
   "saas-starter-auth-subscriptions": {
     needs: "Node.js 20.9 or newer, and PostgreSQL 16 (Docker Desktop starts one with a single command)",
     commands: [

@@ -552,6 +552,86 @@ export const PREVIEWS: Record<string, GalleryImage[]> = {
       "caption": "The syntax tree, with the types the checker worked out"
     }
   ],
+  "multiplayer-quiz-battle-game": [
+    {
+      "src": "/previews/multiplayer-quiz-battle-game/01.webp",
+      "thumb": "/previews/multiplayer-quiz-battle-game/01-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "Prashna, quiz battles in the browser: a quick 1 v 1 match against someone near your rating, or a room with friends"
+    },
+    {
+      "src": "/previews/multiplayer-quiz-battle-game/02.webp",
+      "thumb": "/previews/multiplayer-quiz-battle-game/02-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "Everyone gets the same question at the same moment; answer with a tap, a click or the keys 1 to 4"
+    },
+    {
+      "src": "/previews/multiplayer-quiz-battle-game/03.webp",
+      "thumb": "/previews/multiplayer-quiz-battle-game/03-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "The reveal: the right answer and a short explanation, sent only once the question has closed"
+    },
+    {
+      "src": "/previews/multiplayer-quiz-battle-game/04.webp",
+      "thumb": "/previews/multiplayer-quiz-battle-game/04-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "A private room for up to 8 players: share a code, a link or a QR code, add bots and choose the pack, questions and time"
+    },
+    {
+      "src": "/previews/multiplayer-quiz-battle-game/05.webp",
+      "thumb": "/previews/multiplayer-quiz-battle-game/05-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "Results: the podium, your points, right answers, best streak and average time"
+    },
+    {
+      "src": "/previews/multiplayer-quiz-battle-game/06.webp",
+      "thumb": "/previews/multiplayer-quiz-battle-game/06-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "Quick match looks for someone near your rating, and offers a bot when nobody is around"
+    },
+    {
+      "src": "/previews/multiplayer-quiz-battle-game/07.webp",
+      "thumb": "/previews/multiplayer-quiz-battle-game/07-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "After a 1 v 1 match: the rating change, and a rematch if both players want one"
+    },
+    {
+      "src": "/previews/multiplayer-quiz-battle-game/08.webp",
+      "thumb": "/previews/multiplayer-quiz-battle-game/08-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "Leaderboards for this week, all time and the 1 v 1 rating"
+    },
+    {
+      "src": "/previews/multiplayer-quiz-battle-game/09.webp",
+      "thumb": "/previews/multiplayer-quiz-battle-game/09-sm.webp",
+      "w": 1600,
+      "h": 1613,
+      "caption": "The admin dashboard: who is playing now, games per day and the questions missed most often"
+    },
+    {
+      "src": "/previews/multiplayer-quiz-battle-game/10.webp",
+      "thumb": "/previews/multiplayer-quiz-battle-game/10-sm.webp",
+      "w": 1600,
+      "h": 1000,
+      "caption": "Import questions from a spreadsheet saved as CSV: every row is checked before anything is added"
+    },
+    {
+      "src": "/previews/multiplayer-quiz-battle-game/11.webp",
+      "thumb": "/previews/multiplayer-quiz-battle-game/11-sm.webp",
+      "w": 983,
+      "h": 2000,
+      "fit": "contain",
+      "caption": "Made for phones too"
+    }
+  ],
   "neural-network-digit-recognizer": [
     {
       "src": "/previews/neural-network-digit-recognizer/01.webp",
